@@ -8,7 +8,7 @@ import { prefersReducedMotion } from "@/lib/prefersReducedMotion";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function ProgressBar({ label, value, tone = "primary" }) {
+export default function ProgressBar({ label, value, tone = "mustard" }) {
   const fillRef = useRef(null);
   const t = toneOf(tone);
 
@@ -27,9 +27,13 @@ export default function ProgressBar({ label, value, tone = "primary" }) {
         { width: "0%" },
         {
           width: `${value}%`,
-          duration: 1.2,
+          duration: 1.1,
           ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 90%", toggleActions: "play none none reverse" },
+          scrollTrigger: {
+            trigger: el,
+            start: "top 90%",
+            toggleActions: "play none none reverse",
+          },
         }
       );
     }, el);
@@ -40,10 +44,10 @@ export default function ProgressBar({ label, value, tone = "primary" }) {
     <div>
       <div className="mb-2 flex items-baseline justify-between gap-4">
         <span className="text-sm text-ink-dim">{label}</span>
-        <span className="eyebrow tabular shrink-0 text-ink-faint">{value}%</span>
+        <span className="eyebrow tabular shrink-0 text-muted">{value}%</span>
       </div>
-      <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-2">
-        <div ref={fillRef} className={`h-full rounded-full ${t.bg}`} style={{ width: 0 }} />
+      <div className="h-1.5 w-full overflow-hidden rounded-none bg-[#171717]">
+        <div ref={fillRef} className={`h-full rounded-none ${t.bg}`} style={{ width: 0 }} />
       </div>
     </div>
   );

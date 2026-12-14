@@ -7,14 +7,13 @@ const MotionA = motion.a;
 const MotionButton = motion.button;
 
 /**
- * CTA que "sigue" ligeramente al cursor dentro de sus límites.
- * Framer Motion se encarga de esto (hover/interacción), nunca del scroll.
+ * CTA angular con micro-seguimiento magnético al cursor.
  */
 export default function MagneticButton({
   children,
   className = "",
   href,
-  strength = 0.35,
+  strength = 0.25,
   ...rest
 }) {
   const ref = useRef(null);
@@ -38,9 +37,9 @@ export default function MagneticButton({
     onMouseMove: handleMove,
     onMouseLeave: handleLeave,
     animate: { x: pos.x, y: pos.y },
-    whileTap: { scale: 0.94 },
-    transition: { type: "spring", stiffness: 150, damping: 12, mass: 0.3 },
-    className,
+    whileTap: { scale: 0.97 },
+    transition: { type: "spring", stiffness: 220, damping: 18, mass: 0.3 },
+    className: `rounded-none ${className}`,
     ...rest,
   };
 
@@ -52,5 +51,9 @@ export default function MagneticButton({
     );
   }
 
-  return <MotionButton type="button" {...shared}>{children}</MotionButton>;
+  return (
+    <MotionButton type="button" {...shared}>
+      {children}
+    </MotionButton>
+  );
 }

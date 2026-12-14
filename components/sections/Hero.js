@@ -1,83 +1,190 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import { ArrowDownRight, Calendar, Terminal } from "lucide-react";
 import DecodeText from "@/components/ui/DecodeText";
 import MagneticButton from "@/components/ui/MagneticButton";
+import BrandLogo from "@/components/ui/BrandLogo";
 import { lenisRef } from "@/lib/scrollState";
+import { useSfx } from "@/components/providers/SfxProvider";
 
-const NAME_LINES = ["Andrish Reynaldo", "Landau Miranda"];
+const DISCIPLINES = [
+  { code: "01", label: "IA & AUTOMATIZACIÓN", detail: "Agentes code-driven & pipelines" },
+  { code: "02", label: "CIBERSEGURIDAD & OSINT", detail: "Superficie de ataque & inteligencia" },
+  { code: "03", label: "AUDIOVISUAL & WEB", detail: "VSLs, edición y sistemas Next.js" },
+];
 
 export default function Hero() {
-  const reduceMotion = useReducedMotion();
+  const { playClick, playTick } = useSfx();
 
-  const container = {
-    hidden: {},
-    show: {
-      transition: reduceMotion ? { duration: 0 } : { staggerChildren: 0.12, delayChildren: 0.35 },
-    },
-  };
+  function scrollToSection(primaryId, fallbackId) {
+    playClick();
+    const target =
+      document.getElementById(primaryId) ||
+      (fallbackId ? document.getElementById(fallbackId) : null);
+    if (!target) return;
 
-  const lineVariant = reduceMotion
-    ? { hidden: { y: 0 }, show: { y: 0 } }
-    : {
-        hidden: { y: "110%" },
-        show: { y: "0%", transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] } },
-      };
-
-  function fade(delay) {
-    return {
-      initial: { opacity: 0, y: reduceMotion ? 0 : 16 },
-      animate: { opacity: 1, y: 0 },
-      transition: { delay: reduceMotion ? 0 : delay, duration: reduceMotion ? 0.01 : 0.7, ease: "easeOut" },
-    };
-  }
-
-  function scrollToWork() {
-    lenisRef.current?.scrollTo("#ciberseguridad", { duration: 1.4 });
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(target, { offset: -72, duration: 1.1 });
+    } else {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
 
   return (
-    <section id="inicio" className="relative flex min-h-screen w-full flex-col justify-center px-6 sm:px-10">
-      <div className="mx-auto w-full max-w-6xl">
-        <p className="eyebrow mb-6 text-primary">
-          <DecodeText text="// ANDRISH_LANDAU.SYS — EN LÍNEA" delay={250} duration={800} />
-        </p>
+    <section
+      id="inicio"
+      className="relative flex min-h-screen w-full scroll-mt-24 flex-col justify-center px-4 pt-24 pb-16 sm:px-8"
+    >
+      <div className="mx-auto w-full max-w-7xl">
+        {/* Barra superior de metadatos estilo dossier técnico */}
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border border-hairline bg-[#111111]/90 px-4 py-2.5">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+            <DecodeText
+              text="// SYS.00 — EDITORIAL TECH CYBER-ANALOG"
+              delay={180}
+              duration={650}
+            />
+          </p>
 
-        <h1 className="font-display font-semibold text-ink">
-          <motion.span variants={container} initial="hidden" animate="show" className="block">
-            {NAME_LINES.map((l) => (
-              <span key={l} className="block overflow-hidden">
-                <motion.span
-                  variants={lineVariant}
-                  className="block text-[clamp(2.75rem,11vw,7.2rem)] leading-[0.98] tracking-tight"
-                >
-                  {l}
-                </motion.span>
-              </span>
-            ))}
-          </motion.span>
-        </h1>
+          <div className="flex items-center gap-5 font-mono text-[11px] uppercase tracking-[0.16em]">
+            <span className="hidden text-muted sm:inline">
+              HANDLE: <strong className="font-medium text-editorial">@AndrishExperience</strong>
+            </span>
+            <span className="flex items-center gap-2 text-editorial">
+              <span className="h-2 w-2 bg-vermilion animate-vermilion-cursor" />
+              STATUS: ONLINE
+            </span>
+          </div>
+        </div>
 
-        <motion.p {...fade(1.15)} className="mt-8 max-w-xl text-lg text-ink-dim sm:text-xl">
-          Ingeniero de Ciberseguridad, Desarrollador y Especialista en Postproducción Audiovisual.
-        </motion.p>
+        {/* Grid asimétrico estilo snapblocks.site */}
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch">
+          {/* Bloque izquierdo: Manifiesto tipográfico de alto contraste */}
+          <div className="flex flex-col justify-between border border-hairline bg-[#0A0A0A]/90 p-6 sm:p-10 lg:col-span-8">
+            <div>
+              <div className="mb-6 inline-flex items-center gap-3 border border-hairline bg-[#141414] px-3 py-1.5">
+                <span className="h-1.5 w-1.5 bg-crimson" />
+                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-editorial">
+                  ANDRISH LANDAU // CYBERSECURITY · AI · VISUALS
+                </span>
+              </div>
 
-        <motion.div {...fade(1.35)} className="mt-12 flex flex-wrap items-center gap-4">
-          <MagneticButton
-            onClick={scrollToWork}
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-void"
-          >
-            Ver trabajo
-            <ArrowDown size={16} />
-          </MagneticButton>
-          <MagneticButton
-            href="#contacto"
-            className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-sm font-medium text-ink-dim"
-          >
-            Contacto
-          </MagneticButton>
-        </motion.div>
+              <h1 className="font-display text-[clamp(2.4rem,6.4vw,5.4rem)] font-bold leading-[0.95] tracking-[-0.03em] text-editorial">
+                Arquitectura{" "}
+                <span className="font-serif font-normal italic text-mustard">
+                  segura,
+                </span>
+                <br />
+                automatización{" "}
+                <span className="font-serif font-normal italic text-editorial">
+                  radical
+                </span>
+                <br />
+                <span className="text-crimson">&amp;</span> narrativa{" "}
+                <span className="font-serif font-normal italic text-mustard">
+                  visual.
+                </span>
+              </h1>
+
+              <p className="mt-7 max-w-2xl text-base leading-relaxed text-[#C7C2B8] sm:text-lg">
+                Ingeniero de Ciberseguridad, constructor de{" "}
+                <span className="text-editorial">agentes de IA orientados a código</span>{" "}
+                y especialista en{" "}
+                <span className="text-editorial">postproducción audiovisual</span>.
+                Construyo sistemas auditables desde la infraestructura hasta la pantalla.
+              </p>
+            </div>
+
+            {/* CTAs estrictamente angulares (0px / 2px) */}
+            <div className="mt-10 flex flex-wrap items-center gap-3">
+              <MagneticButton
+                onClick={() => scrollToSection("proyectos", "ciberseguridad")}
+                onMouseEnter={() => playTick()}
+                className="inline-flex items-center gap-2.5 bg-mustard px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-base transition-colors hover:bg-mustard-bright"
+              >
+                Explorar Proyectos
+                <ArrowDownRight size={16} />
+              </MagneticButton>
+
+              <MagneticButton
+                onClick={() => scrollToSection("herramientas-ia")}
+                onMouseEnter={() => playTick()}
+                className="inline-flex items-center gap-2.5 border border-hairline bg-[#111111] px-6 py-3.5 font-mono text-xs uppercase tracking-[0.16em] text-editorial transition-colors hover:border-vermilion hover:text-vermilion"
+              >
+                <Terminal size={15} className="text-vermilion" />
+                Asistente IA (Groq)
+              </MagneticButton>
+
+              <a
+                href="https://calendar.app.google/c7S6HyPr1TqjiX3w9"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => playClick()}
+                onMouseEnter={() => playTick()}
+                className="inline-flex items-center gap-2 border border-hairline bg-transparent px-5 py-3.5 font-mono text-xs uppercase tracking-[0.16em] text-muted transition-colors hover:border-mustard hover:text-mustard"
+              >
+                <Calendar size={14} />
+                Agendar Llamada
+              </a>
+            </div>
+          </div>
+
+          {/* Bloque derecho: Lockup [A_] + Recorte Editorial en Papel Cálido (#EAE2CE) */}
+          <div className="flex flex-col gap-6 lg:col-span-4">
+            <div className="flex flex-col justify-between border border-hairline bg-[#111111]/95 p-6">
+              <div className="mb-6 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+                <span>ID // BRAND_LOCKUP</span>
+                <span className="text-vermilion">[VERIFIED]</span>
+              </div>
+
+              <BrandLogo variant="lockup" size="md" />
+
+              <div className="mt-6 flex items-center justify-between border-t border-hairline pt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+                <span>PANAMÁ // UTC-5</span>
+                <span>@AndrishExperience</span>
+              </div>
+            </div>
+
+            {/* Tarjeta de contraste editorial en papel cálido #EAE2CE */}
+            <div className="flex flex-1 flex-col justify-between bg-paper p-6 text-base">
+              <div>
+                <div className="mb-4 flex items-center justify-between border-b border-[#0A0A0A]/15 pb-3">
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#0A0A0A]">
+                    ÍNDICE OPERATIVO
+                  </span>
+                  <span className="bg-[#0A0A0A] px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-paper">
+                    2026
+                  </span>
+                </div>
+
+                <ul className="space-y-3">
+                  {DISCIPLINES.map((item) => (
+                    <li
+                      key={item.code}
+                      className="flex items-start gap-3 border-b border-[#0A0A0A]/10 pb-2.5 last:border-b-0 last:pb-0"
+                    >
+                      <span className="font-mono text-[11px] font-bold text-crimson">
+                        {item.code}
+                      </span>
+                      <div>
+                        <p className="font-display text-sm font-bold uppercase tracking-tight text-[#0A0A0A]">
+                          {item.label}
+                        </p>
+                        <p className="font-mono text-[11px] text-[#0A0A0A]/70">
+                          {item.detail}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <p className="mt-5 font-serif text-base italic text-[#0A0A0A]/80">
+                “Entender el sistema desde adentro antes de confiar en él.”
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

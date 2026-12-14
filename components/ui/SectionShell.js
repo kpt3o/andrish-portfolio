@@ -1,30 +1,62 @@
 import Reveal from "@/components/ui/Reveal";
 import { toneOf } from "@/lib/tone";
 
-export default function SectionShell({ id, index, eyebrow, title, tone = "primary", children }) {
+export default function SectionShell({
+  id,
+  index,
+  eyebrow,
+  title,
+  italicWord,
+  tone = "mustard",
+  variant = "dark",
+  children,
+}) {
   const t = toneOf(tone);
+  const isPaper = variant === "paper";
+
   return (
     <section
       id={id}
-      className="relative mx-auto flex min-h-screen w-full max-w-6xl scroll-mt-24 flex-col justify-center px-6 py-28 sm:px-10"
+      className={`relative w-full scroll-mt-24 px-4 py-24 sm:px-8 ${
+        isPaper ? "bg-paper text-base" : "bg-transparent text-editorial"
+      }`}
     >
-      <Reveal>
-        <p className={`eyebrow mb-5 flex items-center gap-3 ${t.text}`}>
-          <span className="tabular">{index}</span>
-          <span className="h-px w-8 bg-current opacity-50" />
-          {eyebrow}
-        </p>
-      </Reveal>
-
-      {title ? (
-        <Reveal delay={0.05} className="max-w-3xl">
-          <h2 className="font-display text-4xl font-semibold leading-[1.05] text-ink sm:text-5xl md:text-6xl">
-            {title}
-          </h2>
+      <div className="mx-auto w-full max-w-7xl">
+        <Reveal>
+          <p
+            className={`eyebrow mb-4 flex items-center gap-3 ${
+              isPaper ? "text-crimson" : t.text
+            }`}
+          >
+            <span className="tabular font-semibold">[{index}]</span>
+            <span className="h-[1px] w-8 bg-current opacity-60" />
+            <span>{eyebrow}</span>
+          </p>
         </Reveal>
-      ) : null}
 
-      <div className="mt-14">{children}</div>
+        {title ? (
+          <Reveal delay={0.04} className="max-w-4xl">
+            <h2
+              className={`font-display text-3xl font-bold leading-[1.02] tracking-tight sm:text-5xl md:text-6xl ${
+                isPaper ? "text-[#0A0A0A]" : "text-editorial"
+              }`}
+            >
+              {title}{" "}
+              {italicWord ? (
+                <span
+                  className={`font-serif font-normal italic ${
+                    isPaper ? "text-crimson" : "text-mustard"
+                  }`}
+                >
+                  {italicWord}
+                </span>
+              ) : null}
+            </h2>
+          </Reveal>
+        ) : null}
+
+        <div className="mt-12">{children}</div>
+      </div>
     </section>
   );
 }

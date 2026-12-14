@@ -1,37 +1,34 @@
 import CanvasBackground from "@/components/canvas/CanvasBackground";
-import AiTools from "@/components/sections/AiTools";
+import PaperGrain from "@/components/ui/PaperGrain";
+import { SfxProvider } from "@/components/providers/SfxProvider";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import Nav from "@/components/layout/Nav";
 import Hero from "@/components/sections/Hero";
-import Cybersecurity from "@/components/sections/Cybersecurity";
-import Postproduction from "@/components/sections/Postproduction";
-import DevOps from "@/components/sections/DevOps";
+import ProjectsBento from "@/components/sections/ProjectsBento";
+import AiTools from "@/components/sections/AiTools";
 import About from "@/components/sections/About";
 import Contact from "@/components/sections/Contact";
 
 export default function Home() {
   return (
-    <>
-      {/* Contenedor fijo para que el 3D se quede clavado en el fondo */}
-      <div className="fixed inset-0 z-0 pointer-events-none">
-        <CanvasBackground />
-      </div>
-      
+    <SfxProvider>
+      <CanvasBackground />
+      <PaperGrain />
+
       <SmoothScroll>
         <Nav />
         <main className="relative z-10">
           <Hero />
+          <ProjectsBento />
           <AiTools />
-          <Cybersecurity />
-          <Postproduction />
-          <DevOps />
           <About />
           <Contact />
-          <footer className="mx-auto max-w-6xl px-6 py-12 text-xs text-ink-faint sm:px-10">
-            © {new Date().getFullYear()} Andrish Landau Miranda.
+          <footer className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 border-t border-hairline px-4 py-12 font-mono text-xs uppercase tracking-[0.16em] text-muted sm:px-8">
+            <span>© 2026 ANDRISH EXPERIENCE [A_]</span>
+            <span>@AndrishExperience // CYBERSECURITY &amp; TECH</span>
           </footer>
         </main>
       </SmoothScroll>
-    </>
+    </SfxProvider>
   );
 }

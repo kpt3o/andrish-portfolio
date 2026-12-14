@@ -1,19 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <defs>
-    <linearGradient id="cyberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#63d9f2" />
-      <stop offset="100%" stop-color="#9c8cff" />
-    </linearGradient>
-  </defs>
-  
-  <!-- Fondo grafito oscuro con bordes redondeados -->
-  <rect width="256" height="256" rx="56" fill="#05070b"/>
-  
-  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <!-- Estructura principal de la A en gradiente -->
-    <path d="M128 60 L64 188 M128 60 L192 188" stroke="url(#cyberGrad)" stroke-width="24"/>
-    
-    <!-- Barra central cruzada en ámbar (toque de postproducción) -->
-    <line x1="94" y1="140" x2="176" y2="140" stroke="#f2a65a" stroke-width="20"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" shape-rendering="crispEdges">
+  <rect width="256" height="256" fill="#0A0A0A" />
+  <!-- Corchete izquierdo [ a 90 grados -->
+  <path d="M58 56 H32 V200 H58" fill="none" stroke="#F2EFE9" stroke-width="14" stroke-linecap="square" stroke-linejoin="miter" />
+  <!-- Letra A geométrica -->
+  <path d="M74 176 L112 76 H128 L166 176 M87 146 H153" fill="none" stroke="#F2EFE9" stroke-width="15" stroke-linecap="square" stroke-linejoin="miter" />
+  <!-- Guion bajo _ estrictamente en #F04A1A -->
+  <rect x="170" y="164" width="38" height="14" fill="#F04A1A" />
+  <!-- Corchete derecho ] a 90 grados -->
+  <path d="M198 56 H224 V200 H198" fill="none" stroke="#F2EFE9" stroke-width="14" stroke-linecap="square" stroke-linejoin="miter" />
 </svg>

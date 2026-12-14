@@ -1,45 +1,111 @@
-import { Mail, ArrowUpRight } from "lucide-react";
+"use client";
+
+import { Mail, ArrowUpRight, Calendar, AtSign } from "lucide-react";
 import SectionShell from "@/components/ui/SectionShell";
 import Reveal from "@/components/ui/Reveal";
 import MagneticButton from "@/components/ui/MagneticButton";
+import { useSfx } from "@/components/providers/SfxProvider";
 
 const LINKS = [
-  { label: "GitHub", href: "https://github.com/kpt3o", icon: ArrowUpRight, external: true },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/andrish-landau-93070528b/", icon: ArrowUpRight, external: true },
-  { label: "Correo", href: "mailto:andrishandrish@gmail.com", icon: Mail, external: false },
+  {
+    code: "01",
+    label: "GitHub",
+    sub: "github.com/kpt3o",
+    href: "https://github.com/kpt3o",
+    icon: ArrowUpRight,
+    external: true,
+  },
+  {
+    code: "02",
+    label: "LinkedIn",
+    sub: "Andrish Landau",
+    href: "https://www.linkedin.com/in/andrish-landau-93070528b/",
+    icon: ArrowUpRight,
+    external: true,
+  },
+  {
+    code: "03",
+    label: "Correo directo",
+    sub: "andrishandrish@gmail.com",
+    href: "mailto:andrishandrish@gmail.com",
+    icon: Mail,
+    external: false,
+  },
 ];
 
 export default function Contact() {
+  const { playClick, playTick } = useSfx();
+
   return (
     <SectionShell
       id="contacto"
-      index="06"
-      eyebrow="Contacto"
-      title="Hablemos de tu próximo proyecto."
-      tone="primary"
+      index="04"
+      eyebrow="Contacto Directo"
+      title="Hablemos de tu próximo"
+      italicWord="sistema."
+      tone="mustard"
     >
-      <Reveal>
-        <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap">
-          {LINKS.map((l) => (
-            <MagneticButton
-              key={l.label}
-              href={l.href}
-              target={l.external ? "_blank" : undefined}
-              rel={l.external ? "noreferrer" : undefined}
-              className="inline-flex items-center gap-2.5 rounded-full border border-line px-6 py-3.5 text-sm font-medium text-ink transition-colors hover:border-primary/50"
-            >
-              <l.icon size={16} className="text-primary" />
-              {l.label}
-            </MagneticButton>
-          ))}
-        </div>
-      </Reveal>
+      <div className="grid gap-6 lg:grid-cols-12">
+        <Reveal className="lg:col-span-7">
+          <div className="grid gap-4 sm:grid-cols-3">
+            {LINKS.map((l) => (
+              <MagneticButton
+                key={l.label}
+                href={l.href}
+                target={l.external ? "_blank" : undefined}
+                rel={l.external ? "noreferrer" : undefined}
+                onClick={() => playClick()}
+                onMouseEnter={() => playTick()}
+                className="group flex flex-col justify-between border border-hairline bg-[#101010] p-5 text-left transition-colors hover:border-mustard"
+              >
+                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-muted">
+                  <span>LINK // {l.code}</span>
+                  <l.icon
+                    size={15}
+                    className="text-mustard transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </div>
+                <div className="mt-8">
+                  <p className="font-display text-lg font-bold text-editorial">
+                    {l.label}
+                  </p>
+                  <p className="mt-1 truncate font-mono text-[11px] text-muted">
+                    {l.sub}
+                  </p>
+                </div>
+              </MagneticButton>
+            ))}
+          </div>
+        </Reveal>
 
-      <Reveal delay={0.1}>
-        <p className="mt-16 max-w-md text-sm text-ink-faint">
-          .
-        </p>
-      </Reveal>
+        <Reveal delay={0.05} className="lg:col-span-5">
+          <div className="flex h-full flex-col justify-between border border-mustard/50 bg-[#12100A] p-6">
+            <div>
+              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-mustard">
+                <span>DISPONIBILIDAD // Q4 2026</span>
+                <span className="flex items-center gap-1.5 text-editorial">
+                  <AtSign size={12} className="text-vermilion" />
+                  AndrishExperience
+                </span>
+              </div>
+              <p className="mt-4 font-display text-xl font-bold text-editorial">
+                ¿Tienes un proyecto de IA, auditoría OSINT o producción audiovisual?
+              </p>
+            </div>
+
+            <a
+              href="https://calendar.app.google/c7S6HyPr1TqjiX3w9"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => playClick()}
+              className="mt-6 inline-flex items-center justify-between bg-mustard px-5 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-base transition-colors hover:bg-mustard-bright"
+            >
+              <span>Agendar en Google Calendar</span>
+              <Calendar size={16} />
+            </a>
+          </div>
+        </Reveal>
+      </div>
     </SectionShell>
   );
 }
