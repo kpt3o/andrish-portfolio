@@ -110,7 +110,7 @@ export default function AiTools() {
       tone="vermilion"
     >
       <Reveal>
-        <div className="relative border border-[#262626] bg-[#0A0A0A]">
+        <div className="relative border border-[#262626] bg-[#0A0A0A]/55 backdrop-blur-[1px]">
           {/* Micro-flash técnico en #88E5F2 cuando llega la respuesta */}
           {flashOutput ? (
             <div
@@ -120,7 +120,7 @@ export default function AiTools() {
           ) : null}
 
           {/* Barra superior estilo terminal cyber-analog */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#262626] bg-[#111111] px-4 py-3 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#262626] bg-[#111111]/70 px-4 py-3 sm:px-6">
             <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-editorial">
               <span className="h-2 w-2 bg-vermilion animate-vermilion-cursor" />
               <Terminal size={14} className="text-mustard" />
@@ -199,7 +199,7 @@ export default function AiTools() {
                 <button
                   type="submit"
                   disabled={isLoading || !prompt.trim()}
-                  className="inline-flex shrink-0 items-center justify-center gap-2.5 border border-vermilion bg-vermilion px-7 py-4 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-editorial transition-colors hover:bg-crimson disabled:cursor-not-allowed disabled:opacity-45"
+                  className="inline-flex shrink-0 items-center justify-center gap-2.5 border border-[#262626] bg-[#141414] px-7 py-4 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#F2EFE9] transition-colors hover:border-vermilion hover:text-vermilion disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   {isLoading ? (
                     <>
@@ -217,7 +217,7 @@ export default function AiTools() {
 
             {/* Consola de Respuesta */}
             {response ? (
-              <div className="border border-[#262626] bg-[#060606] p-5 font-mono text-sm sm:p-6">
+              <div className="border border-[#262626] bg-[#060606]/80 p-5 font-mono text-sm sm:p-6">
                 <div className="mb-4 flex items-center justify-between border-b border-[#1E1E1E] pb-3 text-[11px] uppercase tracking-[0.18em] text-muted">
                   <span className="flex items-center gap-2 text-editorial">
                     <span className="h-2 w-2 bg-vermilion animate-vermilion-cursor" />
@@ -277,7 +277,7 @@ export default function AiTools() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => playClick()}
-                  className="inline-flex items-center gap-2 border border-mustard/60 bg-mustard/10 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-mustard transition-colors hover:bg-mustard hover:text-base"
+                  className="inline-flex items-center gap-2 bg-mustard px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-base transition-colors hover:bg-mustard-bright"
                 >
                   <Calendar size={14} />
                   Agenda directa

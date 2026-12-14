@@ -37,7 +37,7 @@ export default function Hero() {
     >
       <div className="mx-auto w-full max-w-7xl">
         {/* Barra superior de metadatos estilo dossier técnico */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border border-hairline bg-[#111111]/90 px-4 py-2.5">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border border-hairline bg-[#0D0D0D]/55 px-4 py-2.5 backdrop-blur-[1px]">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
             <DecodeText
               text="// SYS.00 — EDITORIAL TECH CYBER-ANALOG"
@@ -60,7 +60,7 @@ export default function Hero() {
         {/* Grid asimétrico estilo snapblocks.site */}
         <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch">
           {/* Bloque izquierdo: Manifiesto tipográfico de alto contraste */}
-          <div className="flex flex-col justify-between border border-hairline bg-[#0A0A0A]/90 p-6 sm:p-10 lg:col-span-8">
+          <div className="flex flex-col justify-between border border-hairline bg-[#0A0A0A]/45 p-6 backdrop-blur-[1px] sm:p-10 lg:col-span-8">
             <div>
               <div className="mb-6 inline-flex items-center gap-3 border border-hairline bg-[#141414] px-3 py-1.5">
                 <span className="h-1.5 w-1.5 bg-crimson" />
@@ -131,7 +131,7 @@ export default function Hero() {
 
           {/* Bloque derecho: Lockup [A_] + Recorte Editorial en Papel Cálido (#EAE2CE) */}
           <div className="flex flex-col gap-6 lg:col-span-4">
-            <div className="flex flex-col justify-between border border-hairline bg-[#111111]/95 p-6">
+            <div className="flex flex-col justify-between border border-hairline bg-[#0D0D0D]/55 p-6 backdrop-blur-[1px]">
               <div className="mb-6 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
                 <span>ID // BRAND_LOCKUP</span>
                 <span className="text-vermilion">[VERIFIED]</span>

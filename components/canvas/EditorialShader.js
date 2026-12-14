@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { scrollState } from "@/lib/scrollState";
-import { prefersReducedMotion } from "@/lib/prefersReducedMotion";
 
 const VERTEX_SHADER = `
   attribute vec2 a_position;
@@ -14,7 +13,7 @@ const VERTEX_SHADER = `
 `;
 
 // Shader Cyber-Analog reactivo al scroll y al puntero (scrollshaders.com + scrolltide.co).
-// Provee retícula arquitectónica, curvas topográficas visibles y halos cromáticos contenidos.
+// Ondas lentas y orgánicas visibles a través de secciones semitransparentes, sin saturar.
 const FRAGMENT_SHADER = `
   precision mediump float;
   varying vec2 v_uv;
@@ -56,51 +55,50 @@ const FRAGMENT_SHADER = `
     vec2 uv = (v_uv - 0.5) * aspect;
     vec2 ptr = (u_pointer - 0.5) * aspect;
 
-    float scrollShift = u_scroll * 3.8;
-    float t = u_time * 0.16;
+    // Desplazamiento orgánico lento + respuesta continua al scroll
+    float scrollShift = u_scroll * 4.2;
+    float t = u_time * 0.19;
 
     vec2 q = vec2(
-      fbm(uv * 1.35 + vec2(0.0, scrollShift) + t * 0.35),
-      fbm(uv * 1.35 + vec2(5.2, 1.3 - scrollShift * 0.55) - t * 0.25)
+      fbm(uv * 1.25 + vec2(t * 0.28, scrollShift * 0.7)),
+      fbm(uv * 1.25 + vec2(5.2 - t * 0.22, 1.3 - scrollShift * 0.45))
     );
 
-    float field = fbm(uv * 1.95 + q * 1.4 + vec2(0.0, scrollShift * 0.4));
+    float field = fbm(uv * 1.75 + q * 1.45 + vec2(0.0, scrollShift * 0.35));
 
-    // Curvas topográficas con presencia editorial
-    float contour = abs(fract(field * 6.5 + u_scroll * 2.2) - 0.5);
-    float line = 1.0 - smoothstep(0.0, 0.042 + min(abs(u_velocity) * 0.0025, 0.03), contour);
+    // Bandas topográficas suaves + onda editorial orgánica
+    float contour = abs(fract(field * 5.8 + u_scroll * 1.8) - 0.5);
+    float line = 1.0 - smoothstep(0.0, 0.055 + min(abs(u_velocity) * 0.0025, 0.03), contour);
+    float ribbon = smoothstep(0.42, 0.78, field);
 
-    // Halo térmico hacia el puntero y esquina superior derecha en Hero
+    // Luces editoriales lentas que siguen al puntero y al recorrido del scroll
     float distPtr = length(uv - ptr);
-    float haloPtr = exp(-distPtr * 2.4) * 0.22;
-    float heroGlow = exp(-length(uv - vec2(0.55, 0.32)) * 1.8) * (1.0 - smoothstep(0.0, 0.35, u_scroll)) * 0.20;
+    float haloPtr = exp(-distPtr * 2.1) * 0.28;
+    float ambientWave = exp(-length(uv - vec2(sin(t * 0.7) * 0.45, cos(t * 0.5) * 0.32)) * 1.55) * 0.24;
 
     vec3 base = vec3(0.039, 0.039, 0.039);
     vec3 mustard = vec3(0.910, 0.678, 0.082);
     vec3 crimson = vec3(0.851, 0.169, 0.169);
     vec3 vermilion = vec3(0.941, 0.290, 0.102);
 
-    vec3 accent = mix(vermilion, mustard, smoothstep(0.0, 0.3, u_scroll));
-    accent = mix(accent, crimson, smoothstep(0.3, 0.68, u_scroll));
-    accent = mix(accent, vermilion, smoothstep(0.68, 0.98, u_scroll));
+    vec3 accent = mix(vermilion, mustard, smoothstep(0.0, 0.35, u_scroll));
+    accent = mix(accent, crimson, smoothstep(0.35, 0.72, u_scroll));
+    accent = mix(accent, vermilion, smoothstep(0.72, 1.0, u_scroll));
 
-    float scanline = sin(gl_FragCoord.y * 0.7) * 0.5 + 0.5;
-    float scanMask = mix(0.95, 1.05, scanline);
-
-    // Retícula arquitectónica visible (64px menor + 256px mayor)
+    // Retícula arquitectónica (64px menor + 256px mayor)
     vec2 gridMinor = abs(fract((v_uv * u_resolution) / 64.0) - 0.5);
     float minorLine = 1.0 - smoothstep(0.47, 0.5, max(gridMinor.x, gridMinor.y));
     vec2 gridMajor = abs(fract((v_uv * u_resolution) / 256.0) - 0.5);
     float majorLine = 1.0 - smoothstep(0.485, 0.5, max(gridMajor.x, gridMajor.y));
 
     vec3 col = base;
-    col += accent * line * 0.17;
-    col += accent * (haloPtr + heroGlow) * 0.55;
-    col += vec3(0.949, 0.937, 0.914) * (minorLine * 0.045 + majorLine * 0.055);
-    col *= scanMask;
+    col += accent * ribbon * 0.085;
+    col += accent * line * 0.22;
+    col += accent * (haloPtr + ambientWave) * 0.58;
+    col += vec3(0.949, 0.937, 0.914) * (minorLine * 0.048 + majorLine * 0.06);
 
-    float vignette = 1.0 - smoothstep(0.55, 1.45, length(uv));
-    col = mix(base, col, clamp(vignette + 0.38, 0.0, 1.0));
+    float vignette = 1.0 - smoothstep(0.6, 1.5, length(uv));
+    col = mix(base, col, clamp(vignette + 0.42, 0.0, 1.0));
 
     gl_FragColor = vec4(col, 1.0);
   }
@@ -124,18 +122,17 @@ function ArchitecturalCorners() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
-      {/* Marcas técnicas de esquina estilo blueprint / terminal */}
-      <div className="absolute top-16 left-4 hidden font-mono text-[10px] uppercase tracking-[0.22em] text-editorial/20 sm:block">
+      <div className="absolute top-16 left-4 hidden font-mono text-[10px] uppercase tracking-[0.22em] text-editorial/25 sm:block">
         [+ // 00.00]
       </div>
-      <div className="absolute top-16 right-4 hidden font-mono text-[10px] uppercase tracking-[0.22em] text-editorial/20 sm:block">
+      <div className="absolute top-16 right-4 hidden font-mono text-[10px] uppercase tracking-[0.22em] text-editorial/25 sm:block">
         [GRID: 64PX // CYBER-ANALOG]
       </div>
-      <div className="absolute bottom-4 left-4 hidden font-mono text-[10px] uppercase tracking-[0.22em] text-editorial/20 sm:block">
+      <div className="absolute bottom-4 left-4 hidden font-mono text-[10px] uppercase tracking-[0.22em] text-editorial/25 sm:block">
         [LOC: 8.9824°N 79.5199°W]
       </div>
-      <div className="absolute bottom-4 right-4 hidden font-mono text-[10px] uppercase tracking-[0.22em] text-vermilion/40 sm:block">
-        [SYS: ACTIVE]
+      <div className="absolute bottom-4 right-4 hidden font-mono text-[10px] uppercase tracking-[0.22em] text-vermilion/45 sm:block">
+        [SHADER: LIVE]
       </div>
     </div>
   );
@@ -143,22 +140,23 @@ function ArchitecturalCorners() {
 
 export default function EditorialShader() {
   const canvasRef = useRef(null);
-  const [useStaticFallback, setUseStaticFallback] = useState(true);
+  // Solo móvil / pointer coarse usa fallback CSS; en escritorio el shader WebGL siempre corre fluido.
+  const [useMobileFallback, setUseMobileFallback] = useState(false);
 
   useEffect(() => {
-    function evaluateEnvironment() {
+    function evaluateViewport() {
       const isSmallScreen = window.innerWidth < 768;
       const isCoarsePointer = window.matchMedia?.("(pointer: coarse)")?.matches;
-      setUseStaticFallback(Boolean(isSmallScreen || isCoarsePointer || prefersReducedMotion()));
+      setUseMobileFallback(Boolean(isSmallScreen || isCoarsePointer));
     }
 
-    evaluateEnvironment();
-    window.addEventListener("resize", evaluateEnvironment, { passive: true });
-    return () => window.removeEventListener("resize", evaluateEnvironment);
+    evaluateViewport();
+    window.addEventListener("resize", evaluateViewport, { passive: true });
+    return () => window.removeEventListener("resize", evaluateViewport);
   }, []);
 
   useEffect(() => {
-    if (useStaticFallback) return undefined;
+    if (useMobileFallback) return undefined;
 
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
@@ -172,14 +170,14 @@ export default function EditorialShader() {
     });
 
     if (!gl) {
-      setUseStaticFallback(true);
+      setUseMobileFallback(true);
       return undefined;
     }
 
     const vs = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER);
     const fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAGMENT_SHADER);
     if (!vs || !fs) {
-      setUseStaticFallback(true);
+      setUseMobileFallback(true);
       return undefined;
     }
 
@@ -190,7 +188,7 @@ export default function EditorialShader() {
 
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
       gl.deleteProgram(program);
-      setUseStaticFallback(true);
+      setUseMobileFallback(true);
       return undefined;
     }
 
@@ -264,11 +262,10 @@ export default function EditorialShader() {
       gl.deleteShader(fs);
       gl.deleteProgram(program);
     };
-  }, [useStaticFallback]);
+  }, [useMobileFallback]);
 
-  if (useStaticFallback) {
-    // Fallback estático enriquecido para móvil y prefers-reduced-motion:
-    // Retícula arquitectónica al 4.5%-7% + halos editoriales Cyber-Analog + marcas de esquina.
+  if (useMobileFallback) {
+    // Fallback ligero para móvil / pantallas táctiles
     return (
       <>
         <div
@@ -278,14 +275,10 @@ export default function EditorialShader() {
             backgroundImage: [
               "radial-gradient(circle at 82% 16%, rgba(240, 74, 26, 0.16), transparent 44%)",
               "radial-gradient(circle at 14% 78%, rgba(232, 173, 21, 0.11), transparent 46%)",
-              "radial-gradient(circle at 52% 48%, rgba(217, 43, 43, 0.08), transparent 52%)",
               "linear-gradient(to right, rgba(242, 239, 233, 0.045) 1px, transparent 1px)",
               "linear-gradient(to bottom, rgba(242, 239, 233, 0.045) 1px, transparent 1px)",
-              "linear-gradient(to right, rgba(242, 239, 233, 0.08) 1px, transparent 1px)",
-              "linear-gradient(to bottom, rgba(242, 239, 233, 0.08) 1px, transparent 1px)",
             ].join(", "),
-            backgroundSize:
-              "100% 100%, 100% 100%, 100% 100%, 64px 64px, 64px 64px, 256px 256px, 256px 256px",
+            backgroundSize: "100% 100%, 100% 100%, 64px 64px, 64px 64px",
           }}
         />
         <ArchitecturalCorners />

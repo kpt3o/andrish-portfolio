@@ -70,7 +70,7 @@ export default function Nav() {
         />
       </div>
 
-      <header className="fixed inset-x-0 top-[2px] z-40 border-b border-hairline/80 bg-[#0A0A0A]/90 backdrop-blur-none">
+      <header className="fixed inset-x-0 top-[2px] z-40 border-b border-hairline/80 bg-[#0A0A0A]/75 backdrop-blur-[2px]">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-8">
           {/* Izquierda: Monograma [A_] */}
           <div className="flex items-center gap-4">

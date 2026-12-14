@@ -56,7 +56,7 @@ export default function Contact() {
                 rel={l.external ? "noreferrer" : undefined}
                 onClick={() => playClick()}
                 onMouseEnter={() => playTick()}
-                className="group flex flex-col justify-between border border-hairline bg-[#101010] p-5 text-left transition-colors hover:border-mustard"
+                className="group flex flex-col justify-between border border-hairline bg-[#0E0E0E]/60 p-5 text-left backdrop-blur-[1px] transition-colors hover:border-mustard"
               >
                 <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-muted">
                   <span>LINK // {l.code}</span>
@@ -79,7 +79,7 @@ export default function Contact() {
         </Reveal>
 
         <Reveal delay={0.05} className="lg:col-span-5">
-          <div className="flex h-full flex-col justify-between border border-mustard/50 bg-[#12100A] p-6">
+          <div className="flex h-full flex-col justify-between border border-mustard/50 bg-[#12100A]/70 p-6 backdrop-blur-[1px]">
             <div>
               <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-mustard">
                 <span>DISPONIBILIDAD // Q4 2026</span>

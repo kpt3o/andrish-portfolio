@@ -214,10 +214,10 @@ export default function ProjectModal({ project, onClose }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => playClick()}
-                      className={`inline-flex items-center gap-2 px-4 py-2.5 font-mono text-xs uppercase tracking-widest transition-colors ${
+                      className={`inline-flex items-center gap-2 border px-4 py-2.5 font-mono text-xs uppercase tracking-widest transition-colors ${
                         project.theme === "paper"
-                          ? "bg-[#0A0A0A] text-paper hover:bg-crimson"
-                          : "bg-mustard text-base hover:bg-mustard-bright"
+                          ? "border-[#0A0A0A]/60 text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-paper"
+                          : "border-hairline text-editorial hover:border-mustard hover:text-mustard"
                       }`}
                     >
                       Abrir recurso
@@ -229,11 +229,7 @@ export default function ProjectModal({ project, onClose }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => playClick()}
-                    className={`inline-flex items-center gap-2 border px-4 py-2.5 font-mono text-xs uppercase tracking-widest transition-colors ${
-                      project.theme === "paper"
-                        ? "border-[#0A0A0A] text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-paper"
-                        : "border-hairline text-editorial hover:border-vermilion hover:text-vermilion"
-                    }`}
+                    className="inline-flex items-center gap-2 bg-mustard px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-widest text-base transition-colors hover:bg-mustard-bright"
                   >
                     <Calendar size={14} />
                     Agendar proyecto similar
