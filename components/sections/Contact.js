@@ -56,9 +56,9 @@ export default function Contact() {
                 rel={l.external ? "noreferrer" : undefined}
                 onClick={() => playClick()}
                 onMouseEnter={() => playTick()}
-                className="group flex flex-col justify-between border border-hairline bg-[#0E0E0E]/60 p-5 text-left backdrop-blur-[1px] transition-colors hover:border-mustard"
+                className="group flex flex-col justify-between border border-hairline bg-[#0A0A0A]/85 p-5 text-left text-[#F2EFE9] backdrop-blur-sm transition-colors hover:border-mustard"
               >
-                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-muted">
+                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-[#A39F98]">
                   <span>LINK // {l.code}</span>
                   <l.icon
                     size={15}
@@ -66,10 +66,10 @@ export default function Contact() {
                   />
                 </div>
                 <div className="mt-8">
-                  <p className="font-display text-lg font-bold text-editorial">
+                  <p className="font-display text-lg font-bold text-[#F2EFE9]">
                     {l.label}
                   </p>
-                  <p className="mt-1 truncate font-mono text-[11px] text-muted">
+                  <p className="mt-1 truncate font-mono text-[11px] text-[#A39F98]">
                     {l.sub}
                   </p>
                 </div>
@@ -79,16 +79,16 @@ export default function Contact() {
         </Reveal>
 
         <Reveal delay={0.05} className="lg:col-span-5">
-          <div className="flex h-full flex-col justify-between border border-mustard/50 bg-[#12100A]/70 p-6 backdrop-blur-[1px]">
+          <div className="flex h-full flex-col justify-between border border-mustard/50 bg-[#0A0A0A]/85 p-6 backdrop-blur-sm">
             <div>
               <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-mustard">
                 <span>DISPONIBILIDAD // Q4 2026</span>
-                <span className="flex items-center gap-1.5 text-editorial">
+                <span className="flex items-center gap-1.5 text-[#F2EFE9]">
                   <AtSign size={12} className="text-vermilion" />
                   AndrishExperience
                 </span>
               </div>
-              <p className="mt-4 font-display text-xl font-bold text-editorial">
+              <p className="mt-4 font-display text-xl font-bold text-[#F2EFE9]">
                 ¿Tienes un proyecto de IA, auditoría OSINT o producción audiovisual?
               </p>
             </div>
@@ -98,7 +98,7 @@ export default function Contact() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => playClick()}
-              className="mt-6 inline-flex items-center justify-between bg-mustard px-5 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-base transition-colors hover:bg-mustard-bright"
+              className="mt-6 inline-flex items-center justify-between bg-mustard px-5 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#0A0A0A] transition-colors hover:bg-mustard-bright"
             >
               <span>Agendar en Google Calendar</span>
               <Calendar size={16} />

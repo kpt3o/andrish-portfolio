@@ -32,6 +32,12 @@ export default function MagneticButton({
     setPos({ x: 0, y: 0 });
   }
 
+  const hasExplicitTextColor =
+    /(?:^|\s)text-(?:\[|editorial|paper|mustard|crimson|vermilion|muted|ink|base|white|black|current|transparent)(?:\s|$)/.test(
+      className
+    );
+  const defaultTextColor = hasExplicitTextColor ? "" : "text-[#F2EFE9]";
+
   const shared = {
     ref,
     onMouseMove: handleMove,
@@ -39,7 +45,7 @@ export default function MagneticButton({
     animate: { x: pos.x, y: pos.y },
     whileTap: { scale: 0.97 },
     transition: { type: "spring", stiffness: 220, damping: 18, mass: 0.3 },
-    className: `rounded-none ${className}`,
+    className: `rounded-none ${defaultTextColor} ${className}`.trim(),
     ...rest,
   };
 

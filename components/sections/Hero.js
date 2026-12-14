@@ -37,8 +37,8 @@ export default function Hero() {
     >
       <div className="mx-auto w-full max-w-7xl">
         {/* Barra superior de metadatos estilo dossier técnico */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border border-hairline bg-[#0D0D0D]/55 px-4 py-2.5 backdrop-blur-[1px]">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border border-hairline bg-[#0A0A0A]/85 px-4 py-2.5 backdrop-blur-sm">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#A39F98]">
             <DecodeText
               text="// SYS.00 — EDITORIAL TECH CYBER-ANALOG"
               delay={180}
@@ -47,10 +47,10 @@ export default function Hero() {
           </p>
 
           <div className="flex items-center gap-5 font-mono text-[11px] uppercase tracking-[0.16em]">
-            <span className="hidden text-muted sm:inline">
-              HANDLE: <strong className="font-medium text-editorial">@AndrishExperience</strong>
+            <span className="hidden text-[#A39F98] sm:inline">
+              HANDLE: <strong className="font-medium text-[#F2EFE9]">@AndrishExperience</strong>
             </span>
-            <span className="flex items-center gap-2 text-editorial">
+            <span className="flex items-center gap-2 text-[#F2EFE9]">
               <span className="h-2 w-2 bg-vermilion animate-vermilion-cursor" />
               STATUS: ONLINE
             </span>
@@ -60,23 +60,23 @@ export default function Hero() {
         {/* Grid asimétrico estilo snapblocks.site */}
         <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch">
           {/* Bloque izquierdo: Manifiesto tipográfico de alto contraste */}
-          <div className="flex flex-col justify-between border border-hairline bg-[#0A0A0A]/45 p-6 backdrop-blur-[1px] sm:p-10 lg:col-span-8">
+          <div className="flex flex-col justify-between border border-hairline bg-[#0A0A0A]/85 p-6 backdrop-blur-sm sm:p-10 lg:col-span-8">
             <div>
               <div className="mb-6 inline-flex items-center gap-3 border border-hairline bg-[#141414] px-3 py-1.5">
                 <span className="h-1.5 w-1.5 bg-crimson" />
-                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-editorial">
+                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#F2EFE9]">
                   ANDRISH LANDAU // CYBERSECURITY · AI · VISUALS
                 </span>
               </div>
 
-              <h1 className="font-display text-[clamp(2.4rem,6.4vw,5.4rem)] font-bold leading-[0.95] tracking-[-0.03em] text-editorial">
+              <h1 className="font-display text-[clamp(2.4rem,6.4vw,5.4rem)] font-bold leading-[0.95] tracking-[-0.03em] text-[#F2EFE9]">
                 Arquitectura{" "}
                 <span className="font-serif font-normal italic text-mustard">
                   segura,
                 </span>
                 <br />
                 automatización{" "}
-                <span className="font-serif font-normal italic text-editorial">
+                <span className="font-serif font-normal italic text-[#F2EFE9]">
                   radical
                 </span>
                 <br />
@@ -86,11 +86,11 @@ export default function Hero() {
                 </span>
               </h1>
 
-              <p className="mt-7 max-w-2xl text-base leading-relaxed text-[#C7C2B8] sm:text-lg">
+              <p className="mt-7 max-w-2xl text-[1rem] leading-relaxed text-[#A39F98] sm:text-lg">
                 Ingeniero de Ciberseguridad, constructor de{" "}
-                <span className="text-editorial">agentes de IA orientados a código</span>{" "}
+                <span className="text-[#F2EFE9]">agentes de IA orientados a código</span>{" "}
                 y especialista en{" "}
-                <span className="text-editorial">postproducción audiovisual</span>.
+                <span className="text-[#F2EFE9]">postproducción audiovisual</span>.
                 Construyo sistemas auditables desde la infraestructura hasta la pantalla.
               </p>
             </div>
@@ -100,7 +100,7 @@ export default function Hero() {
               <MagneticButton
                 onClick={() => scrollToSection("proyectos", "ciberseguridad")}
                 onMouseEnter={() => playTick()}
-                className="inline-flex items-center gap-2.5 bg-mustard px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-base transition-colors hover:bg-mustard-bright"
+                className="inline-flex items-center gap-2.5 bg-mustard px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#0A0A0A] transition-colors hover:bg-mustard-bright"
               >
                 Explorar Proyectos
                 <ArrowDownRight size={16} />
@@ -109,7 +109,7 @@ export default function Hero() {
               <MagneticButton
                 onClick={() => scrollToSection("herramientas-ia")}
                 onMouseEnter={() => playTick()}
-                className="inline-flex items-center gap-2.5 border border-hairline bg-[#111111] px-6 py-3.5 font-mono text-xs uppercase tracking-[0.16em] text-editorial transition-colors hover:border-vermilion hover:text-vermilion"
+                className="inline-flex items-center gap-2.5 border border-hairline bg-[#111111] px-6 py-3.5 font-mono text-xs uppercase tracking-[0.16em] text-[#F2EFE9] transition-colors hover:border-vermilion hover:text-vermilion"
               >
                 <Terminal size={15} className="text-vermilion" />
                 Asistente IA (Groq)
@@ -121,7 +121,7 @@ export default function Hero() {
                 rel="noopener noreferrer"
                 onClick={() => playClick()}
                 onMouseEnter={() => playTick()}
-                className="inline-flex items-center gap-2 border border-hairline bg-transparent px-5 py-3.5 font-mono text-xs uppercase tracking-[0.16em] text-muted transition-colors hover:border-mustard hover:text-mustard"
+                className="inline-flex items-center gap-2 border border-hairline bg-transparent px-5 py-3.5 font-mono text-xs uppercase tracking-[0.16em] text-[#A39F98] transition-colors hover:border-mustard hover:text-mustard"
               >
                 <Calendar size={14} />
                 Agendar Llamada
@@ -131,22 +131,22 @@ export default function Hero() {
 
           {/* Bloque derecho: Lockup [A_] + Recorte Editorial en Papel Cálido (#EAE2CE) */}
           <div className="flex flex-col gap-6 lg:col-span-4">
-            <div className="flex flex-col justify-between border border-hairline bg-[#0D0D0D]/55 p-6 backdrop-blur-[1px]">
-              <div className="mb-6 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+            <div className="flex flex-col justify-between border border-hairline bg-[#0A0A0A]/85 p-6 backdrop-blur-sm">
+              <div className="mb-6 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#A39F98]">
                 <span>ID // BRAND_LOCKUP</span>
                 <span className="text-vermilion">[VERIFIED]</span>
               </div>
 
               <BrandLogo variant="lockup" size="md" />
 
-              <div className="mt-6 flex items-center justify-between border-t border-hairline pt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+              <div className="mt-6 flex items-center justify-between border-t border-hairline pt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-[#A39F98]">
                 <span>PANAMÁ // UTC-5</span>
                 <span>@AndrishExperience</span>
               </div>
             </div>
 
             {/* Tarjeta de contraste editorial en papel cálido #EAE2CE */}
-            <div className="flex flex-1 flex-col justify-between bg-paper p-6 text-base">
+            <div className="flex flex-1 flex-col justify-between bg-paper p-6 text-[#0A0A0A]">
               <div>
                 <div className="mb-4 flex items-center justify-between border-b border-[#0A0A0A]/15 pb-3">
                   <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#0A0A0A]">
@@ -179,7 +179,7 @@ export default function Hero() {
                 </ul>
               </div>
 
-              <p className="mt-5 font-serif text-base italic text-[#0A0A0A]/80">
+              <p className="mt-5 font-serif text-[1rem] italic text-[#0A0A0A]/80">
                 “Entender el sistema desde adentro antes de confiar en él.”
               </p>
             </div>

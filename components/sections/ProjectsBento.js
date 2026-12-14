@@ -191,7 +191,7 @@ export default function ProjectsBento() {
       tone="mustard"
     >
       {/* Barra de Filtros con layoutId de Framer Motion (Nivel 2: texto + línea inferior 2px) */}
-      <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-y border-hairline bg-[#0D0D0D]/55 px-3 py-3 backdrop-blur-[1px]">
+      <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-y border-hairline bg-[#0A0A0A]/85 px-3 py-3 backdrop-blur-sm">
         <div
           role="tablist"
           aria-label="Filtrar proyectos por disciplina"
@@ -210,7 +210,7 @@ export default function ProjectsBento() {
                 className={`relative px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors ${
                   isActive
                     ? "font-semibold text-[#F2EFE9]"
-                    : "text-muted hover:text-[#F2EFE9]"
+                    : "text-[#A39F98] hover:text-[#F2EFE9]"
                 }`}
               >
                 <span className="relative z-10">{tab.label}</span>
@@ -226,7 +226,7 @@ export default function ProjectsBento() {
           })}
         </div>
 
-        <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+        <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#A39F98]">
           [HANDLE: @AndrishExperience]
         </span>
       </div>
@@ -245,7 +245,7 @@ export default function ProjectsBento() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.22 }}
-              className="relative flex flex-col justify-between border border-hairline bg-[#0C0C0C]/55 p-6 backdrop-blur-[1px] sm:p-8 lg:col-span-7"
+              className="relative flex flex-col justify-between border border-hairline bg-[#0A0A0A]/85 p-6 backdrop-blur-sm sm:p-8 lg:col-span-7"
             >
               {/* Micro-flash cian técnico breve en #88E5F2 al cambiar de paso */}
               {cyanFlash ? (
@@ -262,19 +262,19 @@ export default function ProjectsBento() {
                     v2.0 // CODE-DRIVEN
                   </span>
 
-                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#A39F98]">
                     LAB // AUTOMATION PIPELINE
                   </span>
                 </div>
 
-                <h3 className="font-display text-2xl font-bold tracking-tight text-editorial sm:text-3xl">
+                <h3 className="font-display text-2xl font-bold tracking-tight text-[#F2EFE9] sm:text-3xl">
                   Agente IA de Video para{" "}
                   <span className="font-serif font-normal italic text-mustard">
                     Instagram
                   </span>
                 </h3>
 
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#C7C2B8]">
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A39F98]">
                   Sistema automatizado orientado a código que transforma una idea o tendencia en
                   un Reel vertical renderizado con voz, B-roll y subtítulos sincronizados sin
                   intervención manual en timeline.
@@ -282,7 +282,7 @@ export default function ProjectsBento() {
 
                 {/* Diagrama de flujo técnico interactivo */}
                 <div className="mt-6">
-                  <p className="mb-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+                  <p className="mb-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#A39F98]">
                     FLUJO DE EJECUCIÓN (CLIC PARA INSPECCIONAR NODO)
                   </p>
                   <div className="grid gap-2 sm:grid-cols-[1fr_auto_1fr_auto_1fr] sm:items-center">
@@ -301,12 +301,12 @@ export default function ProjectsBento() {
                           >
                             <span
                               className={`font-mono text-[10px] uppercase tracking-widest ${
-                                isStepActive ? "text-vermilion" : "text-muted"
+                                isStepActive ? "text-vermilion" : "text-[#A39F98]"
                               }`}
                             >
                               {step.code} // {step.engine}
                             </span>
-                            <span className="mt-1 font-display text-sm font-bold text-editorial">
+                            <span className="mt-1 font-display text-sm font-bold text-[#F2EFE9]">
                               {step.title}
                             </span>
                           </button>
@@ -325,15 +325,15 @@ export default function ProjectsBento() {
 
                 {/* Bloque de Terminal Estilizado */}
                 <div className="mt-5 border border-[#262626] bg-[#060606] p-4 font-mono text-xs">
-                  <div className="mb-3 flex items-center justify-between border-b border-[#1E1E1E] pb-2 text-[10px] uppercase tracking-[0.18em] text-muted">
-                    <span className="flex items-center gap-2 text-editorial">
+                  <div className="mb-3 flex items-center justify-between border-b border-[#1E1E1E] pb-2 text-[10px] uppercase tracking-[0.18em] text-[#A39F98]">
+                    <span className="flex items-center gap-2 text-[#F2EFE9]">
                       <Terminal size={12} className="text-vermilion" />
                       agent-video-cli — bash
                     </span>
                     <span className="text-mustard">EXIT 0</span>
                   </div>
 
-                  <p className="text-[#C7C2B8]">
+                  <p className="text-[#F2EFE9]">
                     <span className="text-vermilion">$</span> {activeStep.command}
                   </p>
                   <p className="mt-2 flex items-center gap-2 text-mustard">
@@ -352,7 +352,7 @@ export default function ProjectsBento() {
                   {["Python", "LLM Agents", "FFmpeg", "Code-Driven"].map((tag) => (
                     <span
                       key={tag}
-                      className="border border-hairline bg-[#111111] px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-muted"
+                      className="border border-hairline bg-[#111111] px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-[#A39F98]"
                     >
                       {tag}
                     </span>
@@ -379,7 +379,7 @@ export default function ProjectsBento() {
                       tags: ["Python", "FFmpeg", "LLM Orchestration", "Instagram Reels"],
                     });
                   }}
-                  className="inline-flex items-center gap-2 border border-hairline bg-transparent px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-editorial transition-colors hover:border-mustard hover:bg-mustard hover:text-base"
+                  className="inline-flex items-center gap-2 border border-hairline bg-transparent px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F2EFE9] transition-colors hover:border-mustard hover:bg-mustard hover:text-[#0A0A0A]"
                 >
                   <Code2 size={14} />
                   Explorar arquitectura →
@@ -404,11 +404,11 @@ export default function ProjectsBento() {
                 setOsintRevealed(true);
               }}
               onMouseLeave={() => setOsintRevealed(false)}
-              className="relative flex flex-col justify-between border border-crimson/50 bg-[#0F0B0B]/60 p-6 backdrop-blur-[1px] sm:p-8 lg:col-span-5"
+              className="relative flex flex-col justify-between border border-crimson/50 bg-[#0A0A0A]/85 p-6 backdrop-blur-sm sm:p-8 lg:col-span-5"
             >
               <div>
                 <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 bg-crimson px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-editorial">
+                  <span className="inline-flex items-center gap-2 bg-crimson px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#F2EFE9]">
                     <ShieldAlert size={12} />
                     [CLIENT: REDACTED]
                   </span>
@@ -417,14 +417,14 @@ export default function ProjectsBento() {
                   </span>
                 </div>
 
-                <h3 className="font-display text-2xl font-bold tracking-tight text-editorial sm:text-3xl">
+                <h3 className="font-display text-2xl font-bold tracking-tight text-[#F2EFE9] sm:text-3xl">
                   Operaciones{" "}
                   <span className="font-serif font-normal italic text-crimson">
                     OSINT
                   </span>
                 </h3>
 
-                <p className="mt-3 text-sm leading-relaxed text-[#C7C2B8]">
+                <p className="mt-3 text-sm leading-relaxed text-[#A39F98]">
                   Inteligencia de fuentes abiertas y auditoría de exposición para clientes bajo
                   acuerdo de confidencialidad. Pasa el cursor o pulsa para desclasificar la
                   metodología.
@@ -442,7 +442,7 @@ export default function ProjectsBento() {
                         playClick();
                         setOsintRevealed((v) => !v);
                       }}
-                      className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-editorial underline decoration-crimson underline-offset-4"
+                      className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-[#F2EFE9] underline decoration-crimson underline-offset-4"
                     >
                       {osintRevealed ? <Unlock size={11} /> : <Lock size={11} />}
                       {osintRevealed ? "OCULTAR" : "DESCLASIFICAR"}
@@ -458,12 +458,12 @@ export default function ProjectsBento() {
                         <span className="font-mono text-[10px] font-bold text-crimson">
                           {item.code}
                         </span>
-                        <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
+                        <span className="font-mono text-[10px] uppercase tracking-widest text-[#A39F98]">
                           {osintRevealed ? "DECLASSIFIED" : "CLASSIFIED"}
                         </span>
                       </div>
 
-                      <p className="mt-1 font-display text-sm font-bold text-editorial">
+                      <p className="mt-1 font-display text-sm font-bold text-[#F2EFE9]">
                         {osintRevealed ? (
                           item.title
                         ) : (
@@ -476,7 +476,7 @@ export default function ProjectsBento() {
                       <p
                         className={`mt-1 text-xs leading-relaxed transition-all duration-300 ${
                           osintRevealed
-                            ? "text-[#C7C2B8] opacity-100"
+                            ? "text-[#F2EFE9] opacity-100"
                             : "select-none text-transparent opacity-40 blur-[3px]"
                         }`}
                       >
@@ -519,9 +519,9 @@ export default function ProjectsBento() {
                       tags: ["OSINT", "Wireshark", "PowerShell", "Network Analysis", "NDA"],
                     });
                   }}
-                  className="group/btn inline-flex items-center gap-2 border border-crimson/60 bg-transparent px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-editorial transition-colors hover:border-crimson hover:bg-crimson hover:text-editorial"
+                  className="group/btn inline-flex items-center gap-2 border border-crimson/60 bg-transparent px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F2EFE9] transition-colors hover:border-crimson hover:bg-crimson hover:text-[#F2EFE9]"
                 >
-                  <Eye size={14} className="text-crimson transition-colors group-hover/btn:text-editorial" />
+                  <Eye size={14} className="text-crimson transition-colors group-hover/btn:text-[#F2EFE9]" />
                   Ver dossier →
                 </button>
               </div>
@@ -648,10 +648,10 @@ export default function ProjectsBento() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.22 }}
-                  className="group flex flex-col justify-between border border-hairline bg-[#0E0E0E]/55 p-6 backdrop-blur-[1px] transition-colors hover:border-mustard lg:col-span-3"
+                  className="group flex flex-col justify-between border border-hairline bg-[#0A0A0A]/85 p-6 backdrop-blur-sm transition-colors hover:border-mustard lg:col-span-3"
                 >
                   <div>
-                    <div className="mb-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+                    <div className="mb-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#A39F98]">
                       <span>WEB // 0{idx + 1}</span>
                       <span className="text-mustard">LIVE</span>
                     </div>
@@ -659,7 +659,7 @@ export default function ProjectsBento() {
                     <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-vermilion">
                       {web.client}
                     </p>
-                    <h3 className="mt-1 font-display text-2xl font-bold text-editorial">
+                    <h3 className="mt-1 font-display text-2xl font-bold text-[#F2EFE9]">
                       {web.title}
                     </h3>
 
@@ -668,7 +668,7 @@ export default function ProjectsBento() {
                       {web.wireframeLines.map((line, i) => (
                         <div
                           key={line}
-                          className="flex items-center justify-between border border-[#1B1B1B] bg-[#111111] px-2.5 py-1.5 font-mono text-[9px] uppercase tracking-wider text-muted"
+                          className="flex items-center justify-between border border-[#1B1B1B] bg-[#111111] px-2.5 py-1.5 font-mono text-[9px] uppercase tracking-wider text-[#A39F98]"
                         >
                           <span>{line}</span>
                           <span className="text-mustard">0{i + 1}</span>
@@ -676,7 +676,7 @@ export default function ProjectsBento() {
                       ))}
                     </div>
 
-                    <p className="mt-4 text-xs leading-relaxed text-[#C7C2B8]">
+                    <p className="mt-4 text-xs leading-relaxed text-[#A39F98]">
                       {web.description}
                     </p>
                   </div>
@@ -686,7 +686,7 @@ export default function ProjectsBento() {
                       {web.tech.map((t) => (
                         <span
                           key={t}
-                          className="border border-hairline px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-muted"
+                          className="border border-hairline px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#A39F98]"
                         >
                           {t}
                         </span>
@@ -698,7 +698,7 @@ export default function ProjectsBento() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => playClick()}
-                      className="inline-flex w-full items-center justify-between border border-hairline bg-transparent px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-editorial transition-colors group-hover:border-mustard group-hover:text-mustard"
+                      className="inline-flex w-full items-center justify-between border border-hairline bg-transparent px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F2EFE9] transition-colors group-hover:border-mustard group-hover:text-mustard"
                     >
                       <span>Visitar sitio</span>
                       <ExternalLink size={13} />
@@ -719,14 +719,14 @@ export default function ProjectsBento() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.22 }}
-              className="border border-hairline bg-[#0C0C0C]/55 p-6 backdrop-blur-[1px] sm:p-8 lg:col-span-12"
+              className="border border-hairline bg-[#0A0A0A]/85 p-6 backdrop-blur-sm sm:p-8 lg:col-span-12"
             >
               <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-4">
                 <div>
                   <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-vermilion">
                     AUDIOVISUAL &amp; POSTPRODUCCIÓN // @AndrishExperience
                   </span>
-                  <h3 className="mt-1 font-display text-2xl font-bold text-editorial sm:text-3xl">
+                  <h3 className="mt-1 font-display text-2xl font-bold text-[#F2EFE9] sm:text-3xl">
                     Cada corte defiende{" "}
                     <span className="font-serif font-normal italic text-mustard">
                       una idea.
@@ -734,7 +734,7 @@ export default function ProjectsBento() {
                   </h3>
                 </div>
 
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#A39F98]">
                   REPRODUCCIÓN BAJO DEMANDA PARA RENDIMIENTO MÓVIL
                 </span>
               </div>
@@ -743,7 +743,7 @@ export default function ProjectsBento() {
                 {REELS.map((reel, idx) => (
                   <div
                     key={reel.id}
-                    className="group relative flex flex-col justify-between overflow-hidden border border-hairline bg-[#111111]/60 p-5 transition-colors hover:border-mustard"
+                    className="group relative flex flex-col justify-between overflow-hidden border border-hairline bg-[#0A0A0A]/85 p-5 backdrop-blur-sm transition-colors hover:border-mustard"
                   >
                     {/* Efecto sutil de barrido editorial en hover */}
                     <div
@@ -752,24 +752,24 @@ export default function ProjectsBento() {
                     />
 
                     <div>
-                      <div className="mb-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+                      <div className="mb-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#A39F98]">
                         <span>{reel.tag}</span>
                         <span>[0{idx + 1}]</span>
                       </div>
 
                       <div className="mb-4 flex items-baseline gap-2 border-l-2 border-vermilion pl-3">
-                        <span className="font-display text-3xl font-bold tabular text-editorial">
+                        <span className="font-display text-3xl font-bold tabular text-[#F2EFE9]">
                           {reel.stat}
                         </span>
-                        <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
+                        <span className="font-mono text-[10px] uppercase tracking-widest text-[#A39F98]">
                           {reel.statLabel}
                         </span>
                       </div>
 
-                      <h4 className="font-display text-lg font-bold text-editorial">
+                      <h4 className="font-display text-lg font-bold text-[#F2EFE9]">
                         {reel.title}
                       </h4>
-                      <p className="mt-2 text-xs leading-relaxed text-[#C7C2B8]">
+                      <p className="mt-2 text-xs leading-relaxed text-[#A39F98]">
                         {reel.breakdown}
                       </p>
                     </div>
@@ -788,7 +788,7 @@ export default function ProjectsBento() {
                           tags: ["Edición Vertical", "Retención", "Postproducción"],
                         });
                       }}
-                      className="mt-5 inline-flex items-center justify-between border border-hairline bg-transparent px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-editorial transition-colors hover:border-vermilion hover:bg-vermilion hover:text-editorial"
+                      className="mt-5 inline-flex items-center justify-between border border-hairline bg-transparent px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F2EFE9] transition-colors hover:border-vermilion hover:bg-vermilion hover:text-[#F2EFE9]"
                     >
                       <span>Reproducir Reel</span>
                       <Play size={13} />

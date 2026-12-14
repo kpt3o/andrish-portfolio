@@ -83,7 +83,7 @@ export default function AiTools() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => playClick()}
-            className="inline-flex items-center gap-2 border border-mustard bg-mustard/10 px-3 py-1 font-mono text-xs font-medium text-mustard transition-colors hover:bg-mustard hover:text-base"
+            className="inline-flex items-center gap-2 border border-mustard bg-mustard/10 px-3 py-1 font-mono text-xs font-medium text-mustard transition-colors hover:bg-mustard hover:text-[#0A0A0A]"
           >
             <Calendar size={13} />
             {match[1]}
@@ -110,7 +110,7 @@ export default function AiTools() {
       tone="vermilion"
     >
       <Reveal>
-        <div className="relative border border-[#262626] bg-[#0A0A0A]/55 backdrop-blur-[1px]">
+        <div className="relative border border-[#262626] bg-[#0A0A0A]/85 backdrop-blur-sm">
           {/* Micro-flash técnico en #88E5F2 cuando llega la respuesta */}
           {flashOutput ? (
             <div
@@ -120,14 +120,14 @@ export default function AiTools() {
           ) : null}
 
           {/* Barra superior estilo terminal cyber-analog */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#262626] bg-[#111111]/70 px-4 py-3 sm:px-6">
-            <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-editorial">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#262626] bg-[#111111]/85 px-4 py-3 sm:px-6">
+            <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#F2EFE9]">
               <span className="h-2 w-2 bg-vermilion animate-vermilion-cursor" />
               <Terminal size={14} className="text-mustard" />
               <span>ANDRISH_AI.SH // GROQ</span>
             </div>
 
-            <div className="flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+            <div className="flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.18em] text-[#A39F98]">
               <span className="hidden sm:inline">@AndrishExperience</span>
               <span className="border border-[#262626] bg-[#0A0A0A] px-2 py-0.5 text-mustard">
                 READY
@@ -138,7 +138,7 @@ export default function AiTools() {
           <div className="space-y-6 p-5 sm:p-8">
             {/* Sugerencias rápidas angulares */}
             <div>
-              <p className="mb-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+              <p className="mb-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#A39F98]">
                 CONSULTAS RÁPIDAS (CLIC PARA CARGAR PROMPT)
               </p>
               <div className="flex flex-wrap gap-2">
@@ -152,7 +152,7 @@ export default function AiTools() {
                       playClick();
                       setPrompt(item.query);
                     }}
-                    className="inline-flex items-center gap-2 border border-[#262626] bg-[#111111] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#C7C2B8] transition-colors hover:border-mustard hover:text-mustard disabled:opacity-50"
+                    className="inline-flex items-center gap-2 border border-[#262626] bg-[#111111] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#F2EFE9] transition-colors hover:border-mustard hover:text-mustard disabled:opacity-50"
                   >
                     <span className="text-vermilion">[{item.code}]</span>
                     {item.label}
@@ -165,7 +165,7 @@ export default function AiTools() {
             <form onSubmit={handleGenerate} className="space-y-3">
               <label
                 htmlFor="prompt"
-                className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-muted"
+                className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[#A39F98]"
               >
                 <span className="font-bold text-vermilion">$&gt;</span>
                 <span>Consulta sobre servicios, stack o disponibilidad:</span>
@@ -185,7 +185,7 @@ export default function AiTools() {
                     value={prompt}
                     onChange={(e) => setPrompt(e.target.value)}
                     placeholder="Ej. ¿Cómo automatizas sistemas con IA o editas VSLs?"
-                    className="w-full bg-transparent px-3 py-4 font-mono text-sm text-editorial placeholder:text-muted/60 focus:outline-none"
+                    className="w-full bg-transparent px-3 py-4 font-mono text-sm text-[#F2EFE9] placeholder:text-[#A39F98]/60 focus:outline-none"
                     disabled={isLoading}
                   />
                   {!prompt && !isLoading ? (
@@ -217,16 +217,16 @@ export default function AiTools() {
 
             {/* Consola de Respuesta */}
             {response ? (
-              <div className="border border-[#262626] bg-[#060606]/80 p-5 font-mono text-sm sm:p-6">
-                <div className="mb-4 flex items-center justify-between border-b border-[#1E1E1E] pb-3 text-[11px] uppercase tracking-[0.18em] text-muted">
-                  <span className="flex items-center gap-2 text-editorial">
+              <div className="border border-[#262626] bg-[#0A0A0A]/85 p-5 font-mono text-sm backdrop-blur-sm sm:p-6">
+                <div className="mb-4 flex items-center justify-between border-b border-[#1E1E1E] pb-3 text-[11px] uppercase tracking-[0.18em] text-[#A39F98]">
+                  <span className="flex items-center gap-2 text-[#F2EFE9]">
                     <span className="h-2 w-2 bg-vermilion animate-vermilion-cursor" />
                     STDOUT // OUTPUT GENERADO
                   </span>
                   <span className="text-mustard">STATUS 200</span>
                 </div>
 
-                <div className="whitespace-pre-wrap text-sm leading-relaxed text-[#E2DDD3]">
+                <div className="whitespace-pre-wrap text-sm leading-relaxed text-[#F2EFE9]">
                   {renderResponse(response)}
                   {!isLoading ? (
                     <span
@@ -240,10 +240,10 @@ export default function AiTools() {
                 {!isLoading ? (
                   <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-[#262626] pt-6 sm:flex-row sm:items-center">
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#A39F98]">
                         SIGUIENTE PASO RECOMENDADO
                       </p>
-                      <p className="mt-1 font-display text-base font-semibold text-editorial">
+                      <p className="mt-1 font-display text-[1rem] font-semibold text-[#F2EFE9]">
                         Agenda una sesión técnica 1:1 con Andrish
                       </p>
                     </div>
@@ -254,7 +254,7 @@ export default function AiTools() {
                       rel="noopener noreferrer"
                       onClick={() => playClick()}
                       onMouseEnter={() => playTick()}
-                      className="group inline-flex items-center gap-3 bg-mustard px-7 py-4 font-mono text-xs font-bold uppercase tracking-[0.18em] text-base transition-colors hover:bg-mustard-bright"
+                      className="group inline-flex items-center gap-3 bg-mustard px-7 py-4 font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#0A0A0A] transition-colors hover:bg-mustard-bright"
                     >
                       <Calendar size={17} />
                       Agendar videollamada
@@ -268,7 +268,7 @@ export default function AiTools() {
               </div>
             ) : (
               /* Pie discreto cuando aún no hay consulta ejecutada */
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#262626] pt-5 font-mono text-[11px] text-muted">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#262626] pt-5 font-mono text-[11px] text-[#A39F98]">
                 <span>
                   [IDLE] Escribe una consulta o selecciona un preset para iniciar inferencia.
                 </span>
@@ -277,7 +277,7 @@ export default function AiTools() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => playClick()}
-                  className="inline-flex items-center gap-2 bg-mustard px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-base transition-colors hover:bg-mustard-bright"
+                  className="inline-flex items-center gap-2 bg-mustard px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#0A0A0A] transition-colors hover:bg-mustard-bright"
                 >
                   <Calendar size={14} />
                   Agenda directa
