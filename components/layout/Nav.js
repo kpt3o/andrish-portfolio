@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { Volume2, VolumeX } from "lucide-react";
 import { SECTIONS } from "@/lib/sections";
@@ -10,6 +12,10 @@ import BrandLogo from "@/components/ui/BrandLogo";
 import { useSfx } from "@/components/providers/SfxProvider";
 
 export default function Nav() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const isStore = pathname?.startsWith("/store");
+
   const [active, setActive] = useState(SECTIONS[0].id);
   const [open, setOpen] = useState(false);
   const barRef = useRef(null);
@@ -29,6 +35,7 @@ export default function Nav() {
   }, []);
 
   useEffect(() => {
+    if (!isHome) return undefined;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -42,7 +49,7 @@ export default function Nav() {
       if (el) observer.observe(el);
     });
     return () => observer.disconnect();
-  }, []);
+  }, [isHome]);
 
   function goTo(id) {
     playClick();
@@ -57,7 +64,9 @@ export default function Nav() {
     }
   }
 
-  const tone = toneOf(SECTIONS.find((s) => s.id === active)?.accent ?? "mustard");
+  const tone = toneOf(
+    isStore ? "vermilion" : (SECTIONS.find((s) => s.id === active)?.accent ?? "mustard")
+  );
 
   return (
     <>
@@ -74,17 +83,31 @@ export default function Nav() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-8">
           {/* Izquierda: Monograma [A_] */}
           <div className="flex items-center gap-4">
-            <button
-              type="button"
-              onClick={() => goTo("inicio")}
-              aria-label="Ir al inicio — Andrish Experience"
-              className="group flex items-center gap-3 focus-visible:outline-vermilion"
-            >
-              <BrandLogo variant="monogram" size="sm" />
-              <span className="hidden font-mono text-[11px] uppercase tracking-[0.18em] text-muted transition-colors group-hover:text-editorial lg:inline-block">
-                @AndrishExperience
-              </span>
-            </button>
+            {isHome ? (
+              <button
+                type="button"
+                onClick={() => goTo("inicio")}
+                aria-label="Ir al inicio — Andrish Experience"
+                className="group flex items-center gap-3 focus-visible:outline-vermilion"
+              >
+                <BrandLogo variant="monogram" size="sm" />
+                <span className="hidden font-mono text-[11px] uppercase tracking-[0.18em] text-muted transition-colors group-hover:text-editorial lg:inline-block">
+                  @AndrishExperience
+                </span>
+              </button>
+            ) : (
+              <Link
+                href="/"
+                onClick={() => playClick()}
+                aria-label="Ir al inicio — Andrish Experience"
+                className="group flex items-center gap-3 focus-visible:outline-vermilion"
+              >
+                <BrandLogo variant="monogram" size="sm" />
+                <span className="hidden font-mono text-[11px] uppercase tracking-[0.18em] text-muted transition-colors group-hover:text-editorial lg:inline-block">
+                  @AndrishExperience
+                </span>
+              </Link>
+            )}
           </div>
 
           {/* Centro: Navegación angular */}
@@ -93,19 +116,12 @@ export default function Nav() {
             className="hidden items-center border border-hairline bg-[#111111] md:flex"
           >
             {SECTIONS.map((s) => {
-              const isActive = active === s.id;
-              return (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => goTo(s.id)}
-                  onMouseEnter={() => playTick()}
-                  className={`relative px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors ${
-                    isActive
-                      ? "text-editorial"
-                      : "text-muted hover:text-editorial"
-                  }`}
-                >
+              const isActive = isHome && active === s.id;
+              const itemClass = `relative px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors ${
+                isActive ? "text-editorial" : "text-muted hover:text-editorial"
+              }`;
+              const inner = (
+                <>
                   <span className="relative z-10 flex items-center gap-1.5">
                     <span className="text-[10px] text-muted/70">{s.index}</span>
                     {s.nav}
@@ -117,9 +133,62 @@ export default function Nav() {
                       className="absolute inset-x-0 bottom-0 h-[2px] bg-vermilion"
                     />
                   ) : null}
-                </button>
+                </>
+              );
+
+              if (isHome) {
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => goTo(s.id)}
+                    onMouseEnter={() => playTick()}
+                    className={itemClass}
+                  >
+                    {inner}
+                  </button>
+                );
+              }
+
+              return (
+                <Link
+                  key={s.id}
+                  href={s.id === "inicio" ? "/" : `/#${s.id}`}
+                  onClick={() => {
+                    playClick();
+                    setOpen(false);
+                  }}
+                  onMouseEnter={() => playTick()}
+                  className={itemClass}
+                >
+                  {inner}
+                </Link>
               );
             })}
+
+            <Link
+              href="/store"
+              onClick={() => {
+                playClick();
+                setOpen(false);
+              }}
+              onMouseEnter={() => playTick()}
+              className={`relative border-l border-hairline px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors ${
+                isStore ? "text-editorial" : "text-mustard hover:text-editorial"
+              }`}
+            >
+              <span className="relative z-10 flex items-center gap-1.5">
+                <span className="text-[10px] text-muted/70">05</span>
+                STORE
+              </span>
+              {isStore ? (
+                <motion.span
+                  layoutId="nav-active-indicator"
+                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                  className="absolute inset-x-0 bottom-0 h-[2px] bg-vermilion"
+                />
+              ) : null}
+            </Link>
           </nav>
 
           {/* Derecha: Toggle SFX + Menú móvil */}
@@ -164,21 +233,56 @@ export default function Nav() {
       {open ? (
         <div className="fixed inset-0 z-30 flex flex-col justify-between bg-[#0A0A0A] px-6 pt-24 pb-10 md:hidden">
           <div className="flex flex-col border-t border-hairline">
-            {SECTIONS.map((s) => (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => goTo(s.id)}
-                className="flex items-baseline justify-between border-b border-hairline py-5 text-left"
-              >
-                <span className="font-display text-2xl font-bold uppercase tracking-tight text-editorial">
-                  {s.nav}
-                </span>
-                <span className="font-mono text-xs tracking-widest text-vermilion">
-                  /{s.index}
-                </span>
-              </button>
-            ))}
+            {SECTIONS.map((s) =>
+              isHome ? (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => goTo(s.id)}
+                  className="flex items-baseline justify-between border-b border-hairline py-5 text-left"
+                >
+                  <span className="font-display text-2xl font-bold uppercase tracking-tight text-editorial">
+                    {s.nav}
+                  </span>
+                  <span className="font-mono text-xs tracking-widest text-vermilion">
+                    /{s.index}
+                  </span>
+                </button>
+              ) : (
+                <Link
+                  key={s.id}
+                  href={s.id === "inicio" ? "/" : `/#${s.id}`}
+                  onClick={() => {
+                    playClick();
+                    setOpen(false);
+                  }}
+                  className="flex items-baseline justify-between border-b border-hairline py-5 text-left"
+                >
+                  <span className="font-display text-2xl font-bold uppercase tracking-tight text-editorial">
+                    {s.nav}
+                  </span>
+                  <span className="font-mono text-xs tracking-widest text-vermilion">
+                    /{s.index}
+                  </span>
+                </Link>
+              )
+            )}
+
+            <Link
+              href="/store"
+              onClick={() => {
+                playClick();
+                setOpen(false);
+              }}
+              className="flex items-baseline justify-between border-b border-hairline py-5 text-left"
+            >
+              <span className="font-display text-2xl font-bold uppercase tracking-tight text-mustard">
+                STORE
+              </span>
+              <span className="font-mono text-xs tracking-widest text-vermilion">
+                /05
+              </span>
+            </Link>
           </div>
 
           <div className="flex items-center justify-between border border-hairline bg-paper p-4 text-base">
