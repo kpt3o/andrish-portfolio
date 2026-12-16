@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { SfxProvider, useSfx } from "@/components/providers/SfxProvider";
 import Nav from "@/components/layout/Nav";
+import Footer from "@/components/layout/Footer";
 import PaperGrain from "@/components/ui/PaperGrain";
 import BrandLogo from "@/components/ui/BrandLogo";
 import {
@@ -117,7 +118,7 @@ function ProductActionButton({ product, onConfirm }) {
         aria-disabled="true"
         className="inline-flex cursor-not-allowed items-center justify-center gap-2 rounded-none border border-[#262626] bg-[#141414] px-5 py-3 font-mono text-xs uppercase tracking-[0.16em] text-[#A39F98]"
       >
-        <Lock size={14} />
+        <Lock size={14} aria-hidden="true" />
         {product.ctaLabel}
       </span>
     );
@@ -129,13 +130,16 @@ function ProductActionButton({ product, onConfirm }) {
         href={product.downloadUrl}
         download
         onClick={() => onConfirm?.()}
-        className="inline-flex items-center justify-center gap-2 rounded-none border border-[#262626] px-5 py-3 font-mono text-xs uppercase tracking-[0.16em] text-[#F2EFE9] transition-colors hover:border-[#F04A1A]"
+        aria-label={`Descargar PDF gratuito: ${product.title}`}
+        className="inline-flex items-center justify-center gap-2 rounded-none border border-[#262626] px-5 py-3 font-mono text-xs uppercase tracking-[0.16em] text-[#F2EFE9] transition-colors hover:border-[#F04A1A] hover:text-[#F04A1A]"
       >
-        <Download size={14} />
+        <Download size={14} aria-hidden="true" />
         {product.ctaLabel}
       </a>
     );
   }
+
+  const checkoutAriaLabel = `${product.ctaLabel}: ${product.title} — redirige a pasarela de pago externa Cuanto.app (abre en nueva pestaña)`;
 
   if (isFlagship) {
     return (
@@ -143,11 +147,12 @@ function ProductActionButton({ product, onConfirm }) {
         href={product.checkoutUrl}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label={checkoutAriaLabel}
         onClick={() => onConfirm?.()}
         className="inline-flex items-center justify-center gap-2 rounded-none bg-[#E8AD15] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#0A0A0A] transition-colors hover:bg-[#F2B705]"
       >
-        {product.ctaLabel}
-        <ExternalLink size={14} />
+        <span>{product.ctaLabel}</span>
+        <ExternalLink size={14} aria-hidden="true" />
       </a>
     );
   }
@@ -158,11 +163,12 @@ function ProductActionButton({ product, onConfirm }) {
         href={product.checkoutUrl}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label={checkoutAriaLabel}
         onClick={() => onConfirm?.()}
-        className="inline-flex items-center justify-center gap-2 rounded-none bg-[#0A0A0A] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#F2EFE9] transition-colors hover:bg-[#F04A1A]"
+        className="inline-flex items-center justify-center gap-2 rounded-none bg-[#0A0A0A] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#F2EFE9] transition-colors hover:bg-[#F04A1A] hover:text-[#0A0A0A]"
       >
-        {product.ctaLabel}
-        <ExternalLink size={14} />
+        <span>{product.ctaLabel}</span>
+        <ExternalLink size={14} aria-hidden="true" />
       </a>
     );
   }
@@ -172,20 +178,28 @@ function ProductActionButton({ product, onConfirm }) {
       href={product.checkoutUrl}
       target="_blank"
       rel="noopener noreferrer"
+      aria-label={checkoutAriaLabel}
       onClick={() => onConfirm?.()}
-      className="inline-flex items-center justify-center gap-2 rounded-none border border-[#262626] px-5 py-3 font-mono text-xs uppercase tracking-[0.16em] text-[#F2EFE9] transition-colors hover:border-[#F04A1A]"
+      className="inline-flex items-center justify-center gap-2 rounded-none border border-[#262626] px-5 py-3 font-mono text-xs uppercase tracking-[0.16em] text-[#F2EFE9] transition-colors hover:border-[#F04A1A] hover:text-[#F04A1A]"
     >
-      {product.ctaLabel}
-      <ExternalLink size={14} />
+      <span>{product.ctaLabel}</span>
+      <ExternalLink size={14} aria-hidden="true" />
     </a>
   );
 }
 
 function StoreProductModal({ product, onClose }) {
   const { playClick, playConfirm } = useSfx();
+  const closeButtonRef = useRef(null);
+  const previousFocusRef = useRef(null);
 
   useEffect(() => {
     if (!product) return undefined;
+    previousFocusRef.current = document.activeElement;
+    const focusTimer = setTimeout(() => {
+      closeButtonRef.current?.focus();
+    }, 30);
+
     function handleKeyDown(e) {
       if (e.key === "Escape") {
         playClick();
@@ -193,7 +207,13 @@ function StoreProductModal({ product, onClose }) {
       }
     }
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      clearTimeout(focusTimer);
+      window.removeEventListener("keydown", handleKeyDown);
+      if (previousFocusRef.current && typeof previousFocusRef.current.focus === "function") {
+        previousFocusRef.current.focus();
+      }
+    };
   }, [product, onClose, playClick]);
 
   const isPaper = product?.variant === "paper";
@@ -215,7 +235,7 @@ function StoreProductModal({ product, onClose }) {
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A0A0A]/85 p-4 backdrop-blur-[2px] sm:p-6"
           role="dialog"
           aria-modal="true"
-          aria-label={product.title}
+          aria-labelledby="store-modal-title"
         >
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -242,11 +262,12 @@ function StoreProductModal({ product, onClose }) {
               <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em]">
                 <Terminal
                   size={14}
+                  aria-hidden="true"
                   className={
                     isPaper
                       ? "text-[#0A0A0A]"
                       : isFlagship
-                        ? "text-[#D92B2B]"
+                        ? "text-[#F45B5B]"
                         : "text-[#E8AD15]"
                   }
                 />
@@ -254,19 +275,20 @@ function StoreProductModal({ product, onClose }) {
               </div>
 
               <button
+                ref={closeButtonRef}
                 type="button"
                 onClick={() => {
                   playClick();
                   onClose();
                 }}
-                aria-label="Cerrar detalles"
+                aria-label={`Cerrar detalles de ${product.title}`}
                 className={`flex h-8 w-8 items-center justify-center rounded-none border transition-colors ${
                   isPaper
                     ? "border-[#0A0A0A]/30 text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-[#EAE2CE]"
                     : "border-[#262626] text-[#F2EFE9] hover:border-[#F04A1A] hover:text-[#F04A1A]"
                 }`}
               >
-                <X size={16} />
+                <X size={16} aria-hidden="true" />
               </button>
             </div>
 
@@ -275,17 +297,20 @@ function StoreProductModal({ product, onClose }) {
               <div className="space-y-2">
                 <p
                   className={`font-mono text-[11px] uppercase tracking-[0.18em] ${
-                    isPaper ? "text-[#0A0A0A]/70" : "text-[#A39F98]"
+                    isPaper ? "text-[#0A0A0A]/80" : "text-[#A39F98]"
                   }`}
                 >
                   {product.category} // {product.format}
                 </p>
-                <h3 className="font-display text-2xl font-bold leading-tight sm:text-3xl">
+                <h2
+                  id="store-modal-title"
+                  className="font-display text-2xl font-bold leading-tight sm:text-3xl"
+                >
                   {product.title}
-                </h3>
+                </h2>
                 <p
-                  className={`text-sm leading-relaxed sm:text-base ${
-                    isPaper ? "text-[#0A0A0A]/85" : "text-[#A39F98]"
+                  className={`text-sm leading-relaxed sm:text-[1rem] ${
+                    isPaper ? "text-[#0A0A0A]/85" : "text-[#D6D2C9]"
                   }`}
                 >
                   {product.summary}
@@ -305,9 +330,10 @@ function StoreProductModal({ product, onClose }) {
                     <li key={item} className="flex items-start gap-3 text-sm leading-relaxed">
                       <Check
                         size={15}
+                        aria-hidden="true"
                         className={`mt-0.5 shrink-0 ${
                           isPaper
-                            ? "text-[#D92B2B]"
+                            ? "text-[#9E1C1C]"
                             : isFlagship
                               ? "text-[#E8AD15]"
                               : "text-[#F04A1A]"
@@ -325,7 +351,7 @@ function StoreProductModal({ product, onClose }) {
                 <div className="flex items-baseline gap-3 font-mono">
                   <span className="tabular text-2xl font-bold">{product.price}</span>
                   {product.compareAtPrice ? (
-                    <span className="tabular text-sm line-through opacity-60">
+                    <span className="tabular text-sm line-through opacity-75">
                       {product.compareAtPrice}
                     </span>
                   ) : null}
@@ -333,6 +359,27 @@ function StoreProductModal({ product, onClose }) {
 
                 <ProductActionButton product={product} onConfirm={playConfirm} />
               </div>
+
+              {product.checkoutUrl ? (
+                <p
+                  className={`font-mono text-[11px] leading-relaxed ${
+                    isPaper ? "text-[#0A0A0A]/80" : "text-[#A39F98]"
+                  }`}
+                >
+                  Pago externo seguro vía Cuanto.app (Visa, Mastercard, Yappy, ACH y Clave). Consulta nuestra{" "}
+                  <Link
+                    href="/reembolsos"
+                    className={`underline underline-offset-4 ${
+                      isPaper
+                        ? "font-semibold text-[#9E1C1C]"
+                        : "text-[#F2EFE9] hover:text-[#E8AD15]"
+                    }`}
+                  >
+                    Política de Reembolsos y Entregas
+                  </Link>
+                  .
+                </p>
+              ) : null}
             </div>
           </motion.div>
         </motion.div>
@@ -349,25 +396,28 @@ function StoreContent() {
   const visibleProducts = filterStoreProducts(activeFilter);
 
   return (
-    <div className="relative min-h-screen bg-[#0A0A0A] text-[#F2EFE9]">
+    <div className="relative flex min-h-screen flex-col bg-[#0A0A0A] text-[#F2EFE9]">
       <PaperGrain />
       <Nav />
 
-      <main className="relative z-10 mx-auto max-w-7xl px-4 pt-28 pb-20 sm:px-8">
+      <main
+        id="contenido-principal"
+        className="relative z-10 mx-auto w-full max-w-7xl flex-1 px-4 pt-28 pb-20 sm:px-8"
+      >
         {/* Cabecera Editorial Compacta */}
         <header className="space-y-8 border-b border-[#262626] pb-10">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Link
               href="/"
               onClick={() => playClick()}
-              className="inline-flex items-center gap-2 rounded-none border border-[#262626] bg-[#111111] px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] text-[#F2EFE9] transition-colors hover:border-[#F04A1A]"
+              className="inline-flex items-center gap-2 rounded-none border border-[#262626] bg-[#111111] px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] text-[#F2EFE9] transition-colors hover:border-[#F04A1A] hover:text-[#F04A1A]"
             >
-              <ArrowLeft size={14} />
+              <ArrowLeft size={14} aria-hidden="true" />
               Volver al portafolio
             </Link>
 
             <div className="flex items-center gap-3">
-              <BrandLogo variant="monogram" size="sm" />
+              <BrandLogo variant="monogram" size="sm" decorative />
               <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#A39F98]">
                 STORE // @ANDRISHEXPERIENCE
               </span>
@@ -378,7 +428,7 @@ function StoreContent() {
             <div className="max-w-3xl space-y-4">
               <p className="eyebrow flex items-center gap-3 text-[#E8AD15]">
                 <span className="tabular font-semibold">[05]</span>
-                <span className="h-[1px] w-8 bg-current opacity-60" />
+                <span className="h-[1px] w-8 bg-current opacity-60" aria-hidden="true" />
                 <span>CATÁLOGO DIGITAL // CYBER &amp; IA</span>
               </p>
 
@@ -389,7 +439,7 @@ function StoreContent() {
                 </span>
               </h1>
 
-              <p className="max-w-2xl text-base leading-relaxed text-[#A39F98] sm:text-lg">
+              <p className="max-w-2xl text-[1rem] leading-relaxed text-[#C7C2B8] sm:text-lg">
                 Playbooks técnicos de ciberseguridad, bóvedas Markdown y stacks
                 offline listos para producción real. Descarga directa, sin rentas
                 mensuales.
@@ -397,7 +447,7 @@ function StoreContent() {
             </div>
 
             <div className="inline-flex shrink-0 items-center gap-3 rounded-none border border-[#262626] bg-[#111111] px-4 py-3 font-mono text-xs text-[#F2EFE9]">
-              <CreditCard size={15} className="shrink-0 text-[#F04A1A]" />
+              <CreditCard size={15} className="shrink-0 text-[#F04A1A]" aria-hidden="true" />
               <span>{CUANTO_PAYMENT_NOTE}</span>
             </div>
           </div>
@@ -485,7 +535,7 @@ function StoreContent() {
                         <span
                           className={`inline-flex items-center gap-2 font-semibold ${
                             isFlagship
-                              ? "text-[#D92B2B]"
+                              ? "text-[#F45B5B]"
                               : isPaper
                                 ? "text-[#0A0A0A]"
                                 : isRoadmap
@@ -526,7 +576,7 @@ function StoreContent() {
                       <div className="space-y-2.5">
                         <p
                           className={`font-mono text-[11px] uppercase tracking-[0.14em] ${
-                            isPaper ? "text-[#0A0A0A]/75" : "text-[#A39F98]"
+                            isPaper ? "text-[#0A0A0A]/80" : "text-[#A39F98]"
                           }`}
                         >
                           {product.format}
@@ -537,8 +587,8 @@ function StoreContent() {
                         </h2>
 
                         <p
-                          className={`text-sm leading-relaxed sm:text-base ${
-                            isPaper ? "text-[#0A0A0A]/85" : "text-[#A39F98]"
+                          className={`text-sm leading-relaxed sm:text-[1rem] ${
+                            isPaper ? "text-[#0A0A0A]/85" : "text-[#D6D2C9]"
                           }`}
                         >
                           {product.summary}
@@ -558,7 +608,7 @@ function StoreContent() {
                             {product.price}
                           </span>
                           {product.compareAtPrice ? (
-                            <span className="tabular text-sm line-through opacity-60">
+                            <span className="tabular text-sm line-through opacity-75">
                               {product.compareAtPrice}
                             </span>
                           ) : null}
@@ -566,11 +616,11 @@ function StoreContent() {
 
                         <span
                           className={`font-mono text-[10px] uppercase tracking-[0.18em] ${
-                            isPaper ? "text-[#0A0A0A]/70" : "text-[#A39F98]"
+                            isPaper ? "text-[#0A0A0A]/80" : "text-[#A39F98]"
                           }`}
                         >
                           {product.status === "AVAILABLE"
-                            ? "ENTREGA INMEDIATA"
+                            ? "Entrega digital tras confirmación"
                             : product.status === "FREE"
                               ? "DESCARGA DIRECTA"
                               : "PRÓXIMAMENTE"}
@@ -590,16 +640,31 @@ function StoreContent() {
                             setSelectedProduct(product);
                           }}
                           onMouseEnter={() => playTick()}
+                          aria-label={`Ver qué incluye: ${product.title}`}
                           className={`inline-flex items-center gap-1.5 rounded-none border px-4 py-3 font-mono text-xs uppercase tracking-[0.16em] transition-colors ${
                             isPaper
-                              ? "border-[#0A0A0A]/30 text-[#0A0A0A] hover:border-[#F04A1A] hover:text-[#F04A1A]"
-                              : "border-[#262626] text-[#F2EFE9] hover:border-[#F04A1A]"
+                              ? "border-[#0A0A0A]/40 text-[#0A0A0A] hover:border-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-[#EAE2CE]"
+                              : "border-[#262626] text-[#F2EFE9] hover:border-[#F04A1A] hover:text-[#F04A1A]"
                           }`}
                         >
                           Ver qué incluye
-                          <ArrowUpRight size={14} />
+                          <ArrowUpRight size={14} aria-hidden="true" />
                         </button>
                       </div>
+
+                      {product.checkoutUrl ? (
+                        <p
+                          className={`font-mono text-[11px] leading-relaxed ${
+                            isPaper ? "text-[#0A0A0A]/80" : "text-[#A39F98]"
+                          }`}
+                        >
+                          Redirige a pasarela externa{" "}
+                          <strong className={isPaper ? "text-[#0A0A0A]" : "text-[#F2EFE9]"}>
+                            Cuanto.app
+                          </strong>
+                          .
+                        </p>
+                      ) : null}
                     </div>
                   </motion.article>
                 );
@@ -607,20 +672,9 @@ function StoreContent() {
             </AnimatePresence>
           </motion.div>
         </section>
-
-        {/* Footer coherente con @AndrishExperience */}
-        <footer className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-[#262626] pt-10 font-mono text-xs uppercase tracking-[0.16em] text-[#A39F98]">
-          <span>© 2026 ANDRISH EXPERIENCE [A_] // @AndrishExperience</span>
-          <Link
-            href="/"
-            onClick={() => playClick()}
-            className="inline-flex items-center gap-2 text-[#F2EFE9] transition-colors hover:text-[#F04A1A]"
-          >
-            <ArrowLeft size={13} />
-            Volver al portafolio principal
-          </Link>
-        </footer>
       </main>
+
+      <Footer />
 
       <StoreProductModal
         product={selectedProduct}

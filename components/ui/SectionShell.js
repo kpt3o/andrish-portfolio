@@ -18,18 +18,18 @@ export default function SectionShell({
     <section
       id={id}
       className={`relative w-full scroll-mt-24 px-4 py-24 sm:px-8 ${
-        isPaper ? "bg-paper text-base" : "bg-transparent text-editorial"
+        isPaper ? "bg-paper text-[#0A0A0A]" : "bg-transparent text-editorial"
       }`}
     >
       <div className="mx-auto w-full max-w-7xl">
         <Reveal>
           <p
             className={`eyebrow mb-4 flex items-center gap-3 ${
-              isPaper ? "text-crimson" : t.text
+              isPaper ? "text-[#9E1C1C]" : t.text
             }`}
           >
             <span className="tabular font-semibold">[{index}]</span>
-            <span className="h-[1px] w-8 bg-current opacity-60" />
+            <span aria-hidden="true" className="h-[1px] w-8 bg-current opacity-60" />
             <span>{eyebrow}</span>
           </p>
         </Reveal>

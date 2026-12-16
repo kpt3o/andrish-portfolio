@@ -6,7 +6,7 @@
  * - Lockup: [A_] arriba + ANDRISH (Sans bold uppercase) + experience. (Serif italic lowercase con punto) + CYBERSECURITY & TECH (Sans uppercase tracking amplio)
  * - Sin redondear, deformar ni añadir adornos extra.
  */
-export function BrandMonogram({ size = "md", className = "" }) {
+export function BrandMonogram({ size = "md", className = "", decorative = false }) {
   const sizes = {
     sm: "h-7 w-auto",
     md: "h-10 w-auto",
@@ -18,7 +18,8 @@ export function BrandMonogram({ size = "md", className = "" }) {
       viewBox="0 0 116 76"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      aria-label="[A_]"
+      aria-hidden={decorative ? "true" : undefined}
+      aria-label={decorative ? undefined : "[A_]"}
       className={`${sizes[size] ?? sizes.md} shrink-0 select-none ${className}`}
       shapeRendering="crispEdges"
     >
@@ -52,14 +53,19 @@ export function BrandMonogram({ size = "md", className = "" }) {
   );
 }
 
-export default function BrandLogo({ variant = "monogram", size = "md", className = "" }) {
+export default function BrandLogo({
+  variant = "monogram",
+  size = "md",
+  className = "",
+  decorative = false,
+}) {
   if (variant === "monogram") {
-    return <BrandMonogram size={size} className={className} />;
+    return <BrandMonogram size={size} className={className} decorative={decorative} />;
   }
 
   return (
     <div className={`inline-flex flex-col items-start select-none ${className}`}>
-      <BrandMonogram size={size === "lg" ? "lg" : "md"} className="mb-3" />
+      <BrandMonogram size={size === "lg" ? "lg" : "md"} className="mb-3" decorative={decorative} />
       <div className="flex flex-col leading-none">
         <span className="font-display text-2xl font-bold uppercase tracking-[0.14em] text-[#F2EFE9] sm:text-3xl">
           ANDRISH

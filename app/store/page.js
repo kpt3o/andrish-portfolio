@@ -1,9 +1,12 @@
 import StoreClient from "@/components/store/StoreClient";
 
 export const metadata = {
-  title: "Store | Andrish Experience [A_]",
+  title: "Store",
   description:
-    "Herramientas de campo, playbooks de ciberseguridad y stacks sin suscripciones de @AndrishExperience.",
+    "Herramientas de campo, manuales de ciberseguridad, bóvedas Markdown y stacks sin suscripciones de @AndrishExperience. Pago externo seguro vía Cuanto.app.",
+  alternates: {
+    canonical: "/store",
+  },
 };
 
 export default function StorePage() {

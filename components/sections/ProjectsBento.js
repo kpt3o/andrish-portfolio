@@ -292,6 +292,7 @@ export default function ProjectsBento() {
                         <div key={step.id} className="contents">
                           <button
                             type="button"
+                            aria-pressed={isStepActive}
                             onClick={() => handlePipelineSelect(step)}
                             className={`flex flex-col items-start border p-3 text-left transition-colors ${
                               isStepActive
@@ -327,7 +328,7 @@ export default function ProjectsBento() {
                 <div className="mt-5 border border-[#262626] bg-[#060606] p-4 font-mono text-xs">
                   <div className="mb-3 flex items-center justify-between border-b border-[#1E1E1E] pb-2 text-[10px] uppercase tracking-[0.18em] text-[#A39F98]">
                     <span className="flex items-center gap-2 text-[#F2EFE9]">
-                      <Terminal size={12} className="text-vermilion" />
+                      <Terminal size={12} className="text-vermilion" aria-hidden="true" />
                       agent-video-cli — bash
                     </span>
                     <span className="text-mustard">EXIT 0</span>
@@ -361,6 +362,7 @@ export default function ProjectsBento() {
 
                 <button
                   type="button"
+                  aria-label="Explorar arquitectura del Agente IA de Video para Instagram"
                   onClick={() => {
                     playClick();
                     setModalProject({
@@ -381,7 +383,7 @@ export default function ProjectsBento() {
                   }}
                   className="inline-flex items-center gap-2 border border-hairline bg-transparent px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F2EFE9] transition-colors hover:border-mustard hover:bg-mustard hover:text-[#0A0A0A]"
                 >
-                  <Code2 size={14} />
+                  <Code2 size={14} aria-hidden="true" />
                   Explorar arquitectura →
                 </button>
               </div>
@@ -408,11 +410,11 @@ export default function ProjectsBento() {
             >
               <div>
                 <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 bg-crimson px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#F2EFE9]">
-                    <ShieldAlert size={12} />
+                  <span className="inline-flex items-center gap-2 border border-crimson bg-[#9E1C1C] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#F2EFE9]">
+                    <ShieldAlert size={12} aria-hidden="true" />
                     [CLIENT: REDACTED]
                   </span>
-                  <span className="border border-crimson/40 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-crimson">
+                  <span className="border border-crimson/50 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#F45B5B]">
                     NDA // TLP:AMBER
                   </span>
                 </div>
@@ -433,18 +435,19 @@ export default function ProjectsBento() {
                 {/* Micro-interacción Redacted / Reveal estilo animata.design */}
                 <div className="mt-6 space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-crimson">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F45B5B]">
                       METODOLOGÍA OPERATIVA
                     </span>
                     <button
                       type="button"
+                      aria-expanded={osintRevealed}
                       onClick={() => {
                         playClick();
                         setOsintRevealed((v) => !v);
                       }}
                       className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-[#F2EFE9] underline decoration-crimson underline-offset-4"
                     >
-                      {osintRevealed ? <Unlock size={11} /> : <Lock size={11} />}
+                      {osintRevealed ? <Unlock size={11} aria-hidden="true" /> : <Lock size={11} aria-hidden="true" />}
                       {osintRevealed ? "OCULTAR" : "DESCLASIFICAR"}
                     </button>
                   </div>
@@ -452,10 +455,10 @@ export default function ProjectsBento() {
                   {OSINT_METHODOLOGY.map((item) => (
                     <div
                       key={item.code}
-                      className="relative overflow-hidden border border-crimson/30 bg-[#090707] p-3"
+                      className="relative overflow-hidden border border-crimson/35 bg-[#090707] p-3"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[10px] font-bold text-crimson">
+                        <span className="font-mono text-[10px] font-bold text-[#F45B5B]">
                           {item.code}
                         </span>
                         <span className="font-mono text-[10px] uppercase tracking-widest text-[#A39F98]">
@@ -467,7 +470,7 @@ export default function ProjectsBento() {
                         {osintRevealed ? (
                           item.title
                         ) : (
-                          <span className="inline-block bg-crimson/25 px-1.5 font-mono text-xs tracking-widest text-crimson">
+                          <span className="inline-block bg-[#9E1C1C]/35 px-1.5 font-mono text-xs tracking-widest text-[#F45B5B]">
                             {item.redactedLabel}
                           </span>
                         )}
@@ -501,6 +504,7 @@ export default function ProjectsBento() {
 
                 <button
                   type="button"
+                  aria-label="Ver dossier de Operaciones OSINT"
                   onClick={() => {
                     playClick();
                     setModalProject({
@@ -519,9 +523,9 @@ export default function ProjectsBento() {
                       tags: ["OSINT", "Wireshark", "PowerShell", "Network Analysis", "NDA"],
                     });
                   }}
-                  className="group/btn inline-flex items-center gap-2 border border-crimson/60 bg-transparent px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F2EFE9] transition-colors hover:border-crimson hover:bg-crimson hover:text-[#F2EFE9]"
+                  className="group/btn inline-flex items-center gap-2 border border-crimson/60 bg-transparent px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F2EFE9] transition-colors hover:border-crimson hover:bg-[#9E1C1C] hover:text-[#F2EFE9]"
                 >
-                  <Eye size={14} className="text-crimson transition-colors group-hover/btn:text-[#F2EFE9]" />
+                  <Eye size={14} aria-hidden="true" className="text-[#F45B5B] transition-colors group-hover/btn:text-[#F2EFE9]" />
                   Ver dossier →
                 </button>
               </div>
@@ -546,7 +550,7 @@ export default function ProjectsBento() {
                   <span className="bg-[#0A0A0A] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-paper">
                     EDITORIAL CONTRAST // VSL
                   </span>
-                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-crimson">
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9E1C1C]">
                     CONVERSIÓN &amp; NARRATIVA
                   </span>
                 </div>
@@ -566,9 +570,9 @@ export default function ProjectsBento() {
 
                 {/* Preview visual tipo tira de storyboard / curva de retención */}
                 <div className="mt-6 border border-[#0A0A0A]/25 bg-[#F4EEE0] p-4">
-                  <div className="mb-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-[#0A0A0A]/70">
+                  <div className="mb-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-[#0A0A0A]/80">
                     <span>[TIMELINE // 01:05 MASTER]</span>
-                    <span className="font-bold text-crimson">HOOK → PRUEBA → CTA</span>
+                    <span className="font-bold text-[#9E1C1C]">HOOK → PRUEBA → CTA</span>
                   </div>
 
                   <div className="grid grid-cols-4 gap-2">
@@ -577,7 +581,7 @@ export default function ProjectsBento() {
                         key={beat.step}
                         className="border border-[#0A0A0A]/20 bg-paper p-2.5"
                       >
-                        <div className="mb-2 flex items-center justify-between font-mono text-[9px] text-crimson">
+                        <div className="mb-2 flex items-center justify-between font-mono text-[9px] text-[#9E1C1C]">
                           <span>0{idx + 1}</span>
                           <span>{beat.time.split(" ")[0]}</span>
                         </div>
@@ -608,6 +612,7 @@ export default function ProjectsBento() {
 
                 <button
                   type="button"
+                  aria-label="Explorar caso de estudio VSL — Delita Wellness"
                   onClick={() => {
                     playClick();
                     setModalProject({
@@ -629,7 +634,7 @@ export default function ProjectsBento() {
                   }}
                   className="inline-flex items-center gap-2 border border-[#0A0A0A]/50 bg-transparent px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#0A0A0A] transition-colors hover:bg-[#0A0A0A] hover:text-paper"
                 >
-                  <Film size={14} />
+                  <Film size={14} aria-hidden="true" />
                   Explorar caso →
                 </button>
               </div>
@@ -697,11 +702,12 @@ export default function ProjectsBento() {
                       href={web.link}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`Visitar sitio ${web.title} (abre en nueva pestaña)`}
                       onClick={() => playClick()}
                       className="inline-flex w-full items-center justify-between border border-hairline bg-transparent px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F2EFE9] transition-colors group-hover:border-mustard group-hover:text-mustard"
                     >
                       <span>Visitar sitio</span>
-                      <ExternalLink size={13} />
+                      <ExternalLink size={13} aria-hidden="true" />
                     </a>
                   </div>
                 </motion.article>
@@ -776,6 +782,7 @@ export default function ProjectsBento() {
 
                     <button
                       type="button"
+                      aria-label={`Reproducir Reel: ${reel.title}`}
                       onClick={() => {
                         playClick();
                         setModalProject({
@@ -788,10 +795,10 @@ export default function ProjectsBento() {
                           tags: ["Edición Vertical", "Retención", "Postproducción"],
                         });
                       }}
-                      className="mt-5 inline-flex items-center justify-between border border-hairline bg-transparent px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F2EFE9] transition-colors hover:border-vermilion hover:bg-vermilion hover:text-[#F2EFE9]"
+                      className="mt-5 inline-flex items-center justify-between border border-hairline bg-transparent px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F2EFE9] transition-colors hover:border-vermilion hover:bg-vermilion hover:text-[#0A0A0A]"
                     >
                       <span>Reproducir Reel</span>
-                      <Play size={13} />
+                      <Play size={13} aria-hidden="true" />
                     </button>
                   </div>
                 ))}

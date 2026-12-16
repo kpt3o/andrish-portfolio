@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import SectionShell from "@/components/ui/SectionShell";
 import Reveal from "@/components/ui/Reveal";
 import MagneticButton from "@/components/ui/MagneticButton";
@@ -28,28 +29,34 @@ const QUICK_PROMPTS = [
 export default function AiTools() {
   const [prompt, setPrompt] = useState("");
   const [response, setResponse] = useState("");
+  const [hasError, setHasError] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [flashOutput, setFlashOutput] = useState(false);
   const { playClick, playTick, playConfirm } = useSfx();
 
   const handleGenerate = async (e) => {
     e.preventDefault();
-    if (!prompt.trim() || isLoading) return;
+    if (!prompt.trim() || isLoading) {
+      setHasError(true);
+      return;
+    }
 
     playClick();
     setIsLoading(true);
+    setHasError(false);
     setResponse("");
 
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt }),
+        body: JSON.stringify({ prompt: prompt.trim().slice(0, 600) }),
       });
 
       const data = await res.json();
 
       if (data.error) {
+        setHasError(true);
         setResponse(`[Error del sistema]: ${data.error}`);
       } else {
         setResponse(data.result);
@@ -58,6 +65,7 @@ export default function AiTools() {
         setTimeout(() => setFlashOutput(false), 260);
       }
     } catch {
+      setHasError(true);
       setResponse("[Error crítico]: Conexión rechazada por el servidor.");
     } finally {
       setIsLoading(false);
@@ -122,8 +130,8 @@ export default function AiTools() {
           {/* Barra superior estilo terminal cyber-analog */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#262626] bg-[#111111]/85 px-4 py-3 sm:px-6">
             <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#F2EFE9]">
-              <span className="h-2 w-2 bg-vermilion animate-vermilion-cursor" />
-              <Terminal size={14} className="text-mustard" />
+              <span aria-hidden="true" className="h-2 w-2 bg-vermilion animate-vermilion-cursor" />
+              <Terminal size={14} className="text-mustard" aria-hidden="true" />
               <span>ANDRISH_AI.SH // GROQ</span>
             </div>
 
@@ -182,10 +190,16 @@ export default function AiTools() {
                   <input
                     id="prompt"
                     type="text"
+                    maxLength={600}
                     value={prompt}
-                    onChange={(e) => setPrompt(e.target.value)}
+                    onChange={(e) => {
+                      setPrompt(e.target.value);
+                      if (hasError) setHasError(false);
+                    }}
+                    aria-invalid={hasError ? "true" : undefined}
+                    aria-describedby="prompt-privacy-note"
                     placeholder="Ej. ¿Cómo automatizas sistemas con IA o editas VSLs?"
-                    className="w-full bg-transparent px-3 py-4 font-mono text-sm text-[#F2EFE9] placeholder:text-[#A39F98]/60 focus:outline-none"
+                    className="w-full rounded-none bg-transparent px-3 py-4 font-mono text-sm text-[#F2EFE9] placeholder:text-[#8C8984] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[#F04A1A]"
                     disabled={isLoading}
                   />
                   {!prompt && !isLoading ? (
@@ -199,31 +213,46 @@ export default function AiTools() {
                 <button
                   type="submit"
                   disabled={isLoading || !prompt.trim()}
-                  className="inline-flex shrink-0 items-center justify-center gap-2.5 border border-[#262626] bg-[#141414] px-7 py-4 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#F2EFE9] transition-colors hover:border-vermilion hover:text-vermilion disabled:cursor-not-allowed disabled:opacity-45"
+                  className="inline-flex shrink-0 items-center justify-center gap-2.5 rounded-none border border-[#262626] bg-[#141414] px-7 py-4 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#F2EFE9] transition-colors hover:border-vermilion hover:text-vermilion disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   {isLoading ? (
                     <>
-                      <Loader2 size={16} className="animate-spin" />
+                      <Loader2 size={16} className="animate-spin" aria-hidden="true" />
                       PROCESANDO
                     </>
                   ) : (
                     <>
-                      EJECUTAR <Send size={14} />
+                      EJECUTAR <Send size={14} aria-hidden="true" />
                     </>
                   )}
                 </button>
               </div>
+
+              <p
+                id="prompt-privacy-note"
+                className="font-mono text-[11px] leading-relaxed text-[#A39F98]"
+              >
+                Aviso: Tu consulta se procesa en tiempo real vía Groq y no se guarda en bases de datos propias. No ingreses contraseñas, datos bancarios ni información confidencial o sensible.{" "}
+                <Link
+                  href="/privacidad"
+                  className="text-[#F2EFE9] underline decoration-[#262626] underline-offset-4 transition-colors hover:text-[#E8AD15] hover:decoration-[#E8AD15]"
+                >
+                  Política de Privacidad
+                </Link>
+                .
+              </p>
             </form>
 
             {/* Consola de Respuesta */}
+            <div aria-live="polite">
             {response ? (
               <div className="border border-[#262626] bg-[#0A0A0A]/85 p-5 font-mono text-sm backdrop-blur-sm sm:p-6">
                 <div className="mb-4 flex items-center justify-between border-b border-[#1E1E1E] pb-3 text-[11px] uppercase tracking-[0.18em] text-[#A39F98]">
                   <span className="flex items-center gap-2 text-[#F2EFE9]">
-                    <span className="h-2 w-2 bg-vermilion animate-vermilion-cursor" />
+                    <span aria-hidden="true" className="h-2 w-2 bg-vermilion animate-vermilion-cursor" />
                     STDOUT // OUTPUT GENERADO
                   </span>
-                  <span className="text-mustard">STATUS 200</span>
+                  <span className="text-mustard">{hasError ? "ERROR" : "STATUS 200"}</span>
                 </div>
 
                 <div className="whitespace-pre-wrap text-sm leading-relaxed text-[#F2EFE9]">
@@ -252,14 +281,16 @@ export default function AiTools() {
                       href="https://calendar.app.google/c7S6HyPr1TqjiX3w9"
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label="Agendar videollamada en Google Calendar (abre en nueva pestaña)"
                       onClick={() => playClick()}
                       onMouseEnter={() => playTick()}
                       className="group inline-flex items-center gap-3 bg-mustard px-7 py-4 font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#0A0A0A] transition-colors hover:bg-mustard-bright"
                     >
-                      <Calendar size={17} />
+                      <Calendar size={17} aria-hidden="true" />
                       Agendar videollamada
                       <ArrowUpRight
                         size={15}
+                        aria-hidden="true"
                         className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                       />
                     </MagneticButton>
@@ -276,14 +307,16 @@ export default function AiTools() {
                   href="https://calendar.app.google/c7S6HyPr1TqjiX3w9"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Agenda directa en Google Calendar (abre en nueva pestaña)"
                   onClick={() => playClick()}
                   className="inline-flex items-center gap-2 bg-mustard px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#0A0A0A] transition-colors hover:bg-mustard-bright"
                 >
-                  <Calendar size={14} />
+                  <Calendar size={14} aria-hidden="true" />
                   Agenda directa
                 </MagneticButton>
               </div>
             )}
+            </div>
           </div>
         </div>
       </Reveal>

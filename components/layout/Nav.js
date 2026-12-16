@@ -51,6 +51,18 @@ export default function Nav() {
     return () => observer.disconnect();
   }, [isHome]);
 
+  useEffect(() => {
+    if (!open) return undefined;
+    function onKeyDown(e) {
+      if (e.key === "Escape") {
+        playClick();
+        setOpen(false);
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, playClick]);
+
   function goTo(id) {
     playClick();
     setOpen(false);
@@ -70,6 +82,13 @@ export default function Nav() {
 
   return (
     <>
+      <a
+        href="#contenido-principal"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-[#E8AD15] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-bold focus:uppercase focus:tracking-widest focus:text-[#0A0A0A]"
+      >
+        Saltar al contenido principal
+      </a>
+
       {/* Barra superior angular de progreso */}
       <div className="fixed inset-x-0 top-0 z-50 h-[2px] bg-[#171717]">
         <div
@@ -87,11 +106,11 @@ export default function Nav() {
               <button
                 type="button"
                 onClick={() => goTo("inicio")}
-                aria-label="Ir al inicio — Andrish Experience"
+                aria-label="Ir al inicio — AndrishExperience"
                 className="group flex items-center gap-3 focus-visible:outline-vermilion"
               >
-                <BrandLogo variant="monogram" size="sm" />
-                <span className="hidden font-mono text-[11px] uppercase tracking-[0.18em] text-muted transition-colors group-hover:text-editorial lg:inline-block">
+                <BrandLogo variant="monogram" size="sm" decorative />
+                <span className="hidden font-mono text-[11px] uppercase tracking-[0.18em] text-[#A39F98] transition-colors group-hover:text-editorial lg:inline-block">
                   @AndrishExperience
                 </span>
               </button>
@@ -99,11 +118,11 @@ export default function Nav() {
               <Link
                 href="/"
                 onClick={() => playClick()}
-                aria-label="Ir al inicio — Andrish Experience"
+                aria-label="Ir al inicio — AndrishExperience"
                 className="group flex items-center gap-3 focus-visible:outline-vermilion"
               >
-                <BrandLogo variant="monogram" size="sm" />
-                <span className="hidden font-mono text-[11px] uppercase tracking-[0.18em] text-muted transition-colors group-hover:text-editorial lg:inline-block">
+                <BrandLogo variant="monogram" size="sm" decorative />
+                <span className="hidden font-mono text-[11px] uppercase tracking-[0.18em] text-[#A39F98] transition-colors group-hover:text-editorial lg:inline-block">
                   @AndrishExperience
                 </span>
               </Link>
@@ -123,7 +142,7 @@ export default function Nav() {
               const inner = (
                 <>
                   <span className="relative z-10 flex items-center gap-1.5">
-                    <span className="text-[10px] text-muted/70">{s.index}</span>
+                    <span className="text-[10px] text-[#A39F98]">{s.index}</span>
                     {s.nav}
                   </span>
                   {isActive ? (
@@ -178,7 +197,7 @@ export default function Nav() {
               }`}
             >
               <span className="relative z-10 flex items-center gap-1.5">
-                <span className="text-[10px] text-muted/70">05</span>
+                <span className="text-[10px] text-[#A39F98]">05</span>
                 STORE
               </span>
               {isStore ? (
@@ -197,20 +216,25 @@ export default function Nav() {
               type="button"
               onClick={toggleSfx}
               aria-pressed={sfxEnabled}
+              aria-label={
+                sfxEnabled
+                  ? "Desactivar sonido táctil de interfaz"
+                  : "Activar sonido táctil de interfaz"
+              }
               title="Activar o desactivar sonido táctil"
               className={`flex items-center gap-2 border px-3 py-2 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors ${
                 sfxEnabled
                   ? "border-vermilion bg-[#141414] text-editorial"
-                  : "border-hairline bg-[#111111] text-muted hover:border-muted hover:text-editorial"
+                  : "border-hairline bg-[#111111] text-[#A39F98] hover:border-muted hover:text-editorial"
               }`}
             >
               <span
                 aria-hidden="true"
                 className={`h-1.5 w-1.5 ${
-                  sfxEnabled ? "bg-vermilion" : "bg-muted/60"
+                  sfxEnabled ? "bg-vermilion" : "bg-muted"
                 }`}
               />
-              {sfxEnabled ? <Volume2 size={13} /> : <VolumeX size={13} />}
+              {sfxEnabled ? <Volume2 size={13} aria-hidden="true" /> : <VolumeX size={13} aria-hidden="true" />}
               <span>SFX: {sfxEnabled ? "ON" : "OFF"}</span>
             </button>
 
@@ -220,6 +244,8 @@ export default function Nav() {
                 playClick();
                 setOpen((v) => !v);
               }}
+              aria-label={open ? "Cerrar menú de navegación" : "Abrir menú de navegación"}
+              aria-controls="mobile-nav-drawer"
               className="border border-hairline bg-[#111111] px-3 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-editorial md:hidden"
               aria-expanded={open}
             >
@@ -231,7 +257,11 @@ export default function Nav() {
 
       {/* Menú móvil angular */}
       {open ? (
-        <div className="fixed inset-0 z-30 flex flex-col justify-between bg-[#0A0A0A] px-6 pt-24 pb-10 md:hidden">
+        <nav
+          id="mobile-nav-drawer"
+          aria-label="Navegación móvil"
+          className="fixed inset-0 z-30 flex flex-col justify-between bg-[#0A0A0A] px-6 pt-24 pb-10 md:hidden"
+        >
           <div className="flex flex-col border-t border-hairline">
             {SECTIONS.map((s) =>
               isHome ? (
@@ -285,13 +315,13 @@ export default function Nav() {
             </Link>
           </div>
 
-          <div className="flex items-center justify-between border border-hairline bg-paper p-4 text-base">
+          <div className="flex items-center justify-between border border-hairline bg-paper p-4 text-[#0A0A0A]">
             <span className="font-mono text-xs uppercase tracking-widest">
               @AndrishExperience
             </span>
             <span className="font-serif text-lg italic">experience.</span>
           </div>
-        </div>
+        </nav>
       ) : null}
     </>
   );

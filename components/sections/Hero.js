@@ -51,7 +51,7 @@ export default function Hero() {
               HANDLE: <strong className="font-medium text-[#F2EFE9]">@AndrishExperience</strong>
             </span>
             <span className="flex items-center gap-2 text-[#F2EFE9]">
-              <span className="h-2 w-2 bg-vermilion animate-vermilion-cursor" />
+              <span aria-hidden="true" className="h-2 w-2 bg-vermilion animate-vermilion-cursor" />
               STATUS: ONLINE
             </span>
           </div>
@@ -63,7 +63,7 @@ export default function Hero() {
           <div className="flex flex-col justify-between border border-hairline bg-[#0A0A0A]/85 p-6 backdrop-blur-sm sm:p-10 lg:col-span-8">
             <div>
               <div className="mb-6 inline-flex items-center gap-3 border border-hairline bg-[#141414] px-3 py-1.5">
-                <span className="h-1.5 w-1.5 bg-crimson" />
+                <span aria-hidden="true" className="h-1.5 w-1.5 bg-crimson" />
                 <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#F2EFE9]">
                   ANDRISH LANDAU // CYBERSECURITY · AI · VISUALS
                 </span>
@@ -119,11 +119,12 @@ export default function Hero() {
                 href="https://calendar.app.google/c7S6HyPr1TqjiX3w9"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Agendar llamada en Google Calendar (abre en nueva pestaña)"
                 onClick={() => playClick()}
                 onMouseEnter={() => playTick()}
                 className="inline-flex items-center gap-2 border border-hairline bg-transparent px-5 py-3.5 font-mono text-xs uppercase tracking-[0.16em] text-[#A39F98] transition-colors hover:border-mustard hover:text-mustard"
               >
-                <Calendar size={14} />
+                <Calendar size={14} aria-hidden="true" />
                 Agendar Llamada
               </a>
             </div>
@@ -140,7 +141,7 @@ export default function Hero() {
               <BrandLogo variant="lockup" size="md" />
 
               <div className="mt-6 flex items-center justify-between border-t border-hairline pt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-[#A39F98]">
-                <span>PANAMÁ // UTC-5</span>
+                <span>BOQUETE, PANAMÁ // UTC-5</span>
                 <span>@AndrishExperience</span>
               </div>
             </div>
@@ -163,14 +164,14 @@ export default function Hero() {
                       key={item.code}
                       className="flex items-start gap-3 border-b border-[#0A0A0A]/10 pb-2.5 last:border-b-0 last:pb-0"
                     >
-                      <span className="font-mono text-[11px] font-bold text-crimson">
+                      <span className="font-mono text-[11px] font-bold text-[#9E1C1C]">
                         {item.code}
                       </span>
                       <div>
                         <p className="font-display text-sm font-bold uppercase tracking-tight text-[#0A0A0A]">
                           {item.label}
                         </p>
-                        <p className="font-mono text-[11px] text-[#0A0A0A]/70">
+                        <p className="font-mono text-[11px] text-[#0A0A0A]/80">
                           {item.detail}
                         </p>
                       </div>

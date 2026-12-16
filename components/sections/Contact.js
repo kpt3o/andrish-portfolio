@@ -14,6 +14,7 @@ const LINKS = [
     href: "https://github.com/kpt3o",
     icon: ArrowUpRight,
     external: true,
+    ariaLabel: "Perfil de GitHub de Andrish Landau (abre en nueva pestaña)",
   },
   {
     code: "02",
@@ -22,14 +23,16 @@ const LINKS = [
     href: "https://www.linkedin.com/in/andrish-landau-93070528b/",
     icon: ArrowUpRight,
     external: true,
+    ariaLabel: "Perfil de LinkedIn de Andrish Landau (abre en nueva pestaña)",
   },
   {
     code: "03",
     label: "Correo directo",
-    sub: "andrishandrish@gmail.com",
-    href: "mailto:andrishandrish@gmail.com",
+    sub: "contacto@andrishexperience.com",
+    href: "mailto:contacto@andrishexperience.com",
     icon: Mail,
     external: false,
+    ariaLabel: "Enviar correo directo a contacto@andrishexperience.com",
   },
 ];
 
@@ -53,7 +56,8 @@ export default function Contact() {
                 key={l.label}
                 href={l.href}
                 target={l.external ? "_blank" : undefined}
-                rel={l.external ? "noreferrer" : undefined}
+                rel={l.external ? "noopener noreferrer" : undefined}
+                aria-label={l.ariaLabel}
                 onClick={() => playClick()}
                 onMouseEnter={() => playTick()}
                 className="group flex flex-col justify-between border border-hairline bg-[#0A0A0A]/85 p-5 text-left text-[#F2EFE9] backdrop-blur-sm transition-colors hover:border-mustard"
@@ -62,6 +66,7 @@ export default function Contact() {
                   <span>LINK // {l.code}</span>
                   <l.icon
                     size={15}
+                    aria-hidden="true"
                     className="text-mustard transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   />
                 </div>
@@ -97,11 +102,12 @@ export default function Contact() {
               href="https://calendar.app.google/c7S6HyPr1TqjiX3w9"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Agendar reunión en Google Calendar (abre en nueva pestaña)"
               onClick={() => playClick()}
               className="mt-6 inline-flex items-center justify-between bg-mustard px-5 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#0A0A0A] transition-colors hover:bg-mustard-bright"
             >
               <span>Agendar en Google Calendar</span>
-              <Calendar size={16} />
+              <Calendar size={16} aria-hidden="true" />
             </a>
           </div>
         </Reveal>

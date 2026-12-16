@@ -45,11 +45,11 @@ export default function About() {
           <Reveal delay={0.05}>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="border border-[#0A0A0A]/25 bg-[#F4EEE0] p-5">
-                <div className="mb-3 flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-crimson">
-                  <Shield size={15} />
+                <div className="mb-3 flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-[#9E1C1C]">
+                  <Shield size={15} aria-hidden="true" />
                   Redes &amp; Seguridad
                 </div>
-                <p className="text-xs leading-relaxed text-[#0A0A0A]/80">
+                <p className="text-xs leading-relaxed text-[#0A0A0A]/85">
                   Análisis profundo de tráfico, auditoría de paquetes, automatización de
                   verificaciones y detección temprana de superficie expuesta.
                 </p>
@@ -57,10 +57,10 @@ export default function About() {
 
               <div className="border border-[#0A0A0A]/25 bg-[#F4EEE0] p-5">
                 <div className="mb-3 flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-[#0A0A0A]">
-                  <Server size={15} className="text-vermilion" />
+                  <Server size={15} className="text-[#9E1C1C]" aria-hidden="true" />
                   Infraestructura &amp; Hardware
                 </div>
-                <p className="text-xs leading-relaxed text-[#0A0A0A]/80">
+                <p className="text-xs leading-relaxed text-[#0A0A0A]/85">
                   Ensamblaje de estaciones de trabajo a medida (PC Building) para edición y
                   cómputo, junto con despliegues escalables en la nube.
                 </p>
@@ -70,7 +70,7 @@ export default function About() {
 
           <Reveal delay={0.08}>
             <div>
-              <p className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#0A0A0A]/70">
+              <p className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#0A0A0A]/80">
                 ARSENAL TÉCNICO
               </p>
               <div className="flex flex-wrap gap-2">
@@ -95,7 +95,7 @@ export default function About() {
                 <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-mustard">
                   ÉTICA DE TRABAJO // OFFLINE
                 </span>
-                <span className="h-2 w-2 bg-vermilion" />
+                <span aria-hidden="true" className="h-2 w-2 bg-vermilion" />
               </div>
 
               <ul className="space-y-4">
@@ -106,13 +106,13 @@ export default function About() {
                   >
                     <div className="flex items-center gap-4">
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-hairline bg-[#141414] text-mustard">
-                        <h.icon size={17} />
+                        <h.icon size={17} aria-hidden="true" />
                       </span>
-                      <span className="font-display text-base font-medium text-editorial">
+                      <span className="font-display text-[1rem] font-medium text-editorial">
                         {h.label}
                       </span>
                     </div>
-                    <span className="font-mono text-xs text-muted">/{h.code}</span>
+                    <span className="font-mono text-xs text-[#A39F98]">/{h.code}</span>
                   </li>
                 ))}
               </ul>
