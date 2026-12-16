@@ -396,7 +396,7 @@ function StoreProductModal({ product, onClose }) {
   );
 }
 
-function StoreContent() {
+function StoreContent({ background = null }) {
   const [activeFilter, setActiveFilter] = useState("ALL");
   const [selectedProduct, setSelectedProduct] = useState(null);
   const { playClick, playTick, playConfirm } = useSfx();
@@ -404,8 +404,8 @@ function StoreContent() {
   const visibleProducts = filterStoreProducts(activeFilter);
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#0A0A0A] text-[#F2EFE9]">
-      <PaperGrain />
+    <div className="relative flex min-h-screen flex-col overflow-x-hidden bg-[#0A0A0A] text-[#F2EFE9]">
+      {background ?? <PaperGrain />}
       <Nav />
 
       <main
@@ -694,6 +694,41 @@ function StoreContent() {
               })}
             </AnimatePresence>
           </motion.div>
+
+          {(activeFilter === "FREE" || activeFilter === "ALL") && (
+            <aside
+              aria-label="Herramienta web gratuita en Lab"
+              className="mt-6 flex flex-col justify-between gap-5 rounded-none border border-[#262626] bg-[#111111] p-5 transition-colors hover:border-[#F04A1A]/60 sm:flex-row sm:items-center sm:p-6"
+            >
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.18em]">
+                  <span className="inline-flex items-center gap-2 font-semibold text-[#F04A1A]">
+                    <span className="h-1.5 w-1.5 bg-[#F04A1A]" aria-hidden="true" />
+                    LAB // HERRAMIENTA WEB · GRATIS
+                  </span>
+                  <span className="border border-[#262626] px-2 py-0.5 text-[#D6D2C9]">
+                    100% LOCAL · SIN SUBIR ARCHIVOS
+                  </span>
+                </div>
+                <h2 className="font-display text-xl font-bold text-[#F2EFE9] sm:text-2xl">
+                  Quitar Fondo (IA Local)
+                </h2>
+                <p className="max-w-2xl text-sm text-[#D6D2C9]">
+                  Elimina el fondo de tus imágenes PNG, JPG o WebP directo en el navegador
+                  con WebAssembly, sin marcas de agua ni servidores externos.
+                </p>
+              </div>
+
+              <Link
+                href="/lab/quitar-fondo"
+                onClick={() => playClick()}
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-none border border-[#E8AD15] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#E8AD15] transition-colors hover:bg-[#E8AD15] hover:text-[#0A0A0A]"
+              >
+                <span>Abrir herramienta</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
+            </aside>
+          )}
         </section>
       </main>
 
@@ -707,10 +742,10 @@ function StoreContent() {
   );
 }
 
-export default function StoreClient() {
+export default function StoreClient({ background = null }) {
   return (
     <SfxProvider>
-      <StoreContent />
+      <StoreContent background={background} />
     </SfxProvider>
   );
 }

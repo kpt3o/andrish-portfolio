@@ -66,6 +66,7 @@ const PRIVACY_SECTIONS = [
     paragraphs: [
       "Este sitio web NO utiliza cookies de marketing, publicidad comportamental ni analíticas de terceros (no se ejecutan Google Analytics, Meta Pixel, PostHog ni herramientas de rastreo similares).",
       "Únicamente se utiliza almacenamiento técnico esencial en memoria de ejecución durante tu visita (por ejemplo, para controlar el desplazamiento visual y el estado del sonido táctil opcional). Ten en cuenta que, al reproducir embeds bajo demanda (Instagram o Google Drive) o salir hacia plataformas externas (Cuanto.app o Google Calendar), dichos proveedores externos pueden aplicar sus propias cookies bajo sus respectivas políticas.",
+      "En particular, la herramienta gratuita /lab/quitar-fondo procesa las imágenes íntegramente en tu navegador y utiliza localStorage exclusivamente para contabilizar los usos técnicos de la interfaz en el propio dispositivo, sin enviar imágenes ni datos a servidores externos.",
     ],
   },
   {

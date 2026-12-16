@@ -22,6 +22,9 @@ Todos los productos digitales en [Store](https://andrishexperience.com/store) so
 - [Zero-Subscription Creator & AI Stack [v1.0] ($12.99 USD)](https://andrishexperience.com/store/zero-subscription-stack): Webapp HTML offline + base de datos CSV para Notion con +50 recursos gratuitos verificados de edición de video (After Effects, DaVinci Resolve), audio/SFX, diseño web y APIs LLM gratuitas.
 - [Nmap Field Cheat Sheet (Gratis)](https://andrishexperience.com/store/nmap-field-cheat-sheet): Referencia técnica compacta en PDF de 2 páginas con escaneos TCP/UDP, tiempos T0-T5, formatos de salida y comando combinado.
 
+## Herramientas Gratuitas (/lab)
+- [Quitar Fondo de Imágenes (IA Local)](https://andrishexperience.com/lab/quitar-fondo): Herramienta web gratuita y 100% privada que elimina el fondo de imágenes PNG, JPG o WebP directo en el navegador mediante WebAssembly/ONNX, sin subir archivos a servidores ni marcas de agua.
+
 ## Guías Técnicas (/guias)
 - [Índice de Guías Técnicas](https://andrishexperience.com/guias): Tutoriales prácticos paso a paso sobre ciberseguridad, análisis de red y flujos gratuitos de creación/IA.
 - [Guía práctica de Nmap para TryHackMe y Hack The Box](https://andrishexperience.com/guias/comandos-nmap-tryhackme-htb): Comandos esenciales de enumeración de puertos, servicios y scripts NSE para laboratorios autorizados.

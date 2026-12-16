@@ -3,6 +3,7 @@ import { Mail, MapPin, ShieldCheck } from "lucide-react";
 
 const SITE_LINKS = [
   { href: "/store", label: "Store" },
+  { href: "/lab/quitar-fondo", label: "Quitar Fondo (IA Local)" },
   { href: "/guias", label: "Guías" },
   { href: "/setup", label: "Setup" },
 ];

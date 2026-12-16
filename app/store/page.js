@@ -1,3 +1,4 @@
+import CyberAnalogBg from "@/components/CyberAnalogBg";
 import StoreClient from "@/components/store/StoreClient";
 
 export const metadata = {
@@ -18,5 +19,5 @@ export const metadata = {
 };
 
 export default function StorePage() {
-  return <StoreClient />;
+  return <StoreClient background={<CyberAnalogBg variant="store" />} />;
 }

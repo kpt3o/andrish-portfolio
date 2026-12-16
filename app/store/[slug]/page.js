@@ -12,6 +12,7 @@ import {
   HelpCircle,
   ShieldCheck,
 } from "lucide-react";
+import CyberAnalogBg from "@/components/CyberAnalogBg";
 import PageShell from "@/components/layout/PageShell";
 import BrandLogo from "@/components/ui/BrandLogo";
 import {
@@ -124,7 +125,10 @@ export default async function StoreProductPage({ params }) {
   const isPaper = product.variant === "paper";
 
   return (
-    <PageShell mainClassName="pt-28 sm:pt-32">
+    <PageShell
+      mainClassName="pt-28 sm:pt-32"
+      background={<CyberAnalogBg variant="store" />}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}

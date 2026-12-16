@@ -9,6 +9,7 @@ export default function sitemap() {
   const staticRoutes = [
     { path: "", changeFrequency: "weekly", priority: 1.0 },
     { path: "/store", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/lab/quitar-fondo", changeFrequency: "monthly", priority: 0.85 },
     { path: "/guias", changeFrequency: "weekly", priority: 0.9 },
     { path: "/setup", changeFrequency: "monthly", priority: 0.7 },
     { path: "/privacidad", changeFrequency: "yearly", priority: 0.4 },
