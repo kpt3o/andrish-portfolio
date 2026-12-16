@@ -1,0 +1,36 @@
+# AndrishExperience
+
+> Sitio oficial de Andrish Landau (@AndrishExperience), ingeniero de ciberseguridad, desarrollador web/IA y especialista en postproducción audiovisual radicado en Boquete, Chiriquí, Panamá.
+> Arquitectura auditable, automatización con inteligencia artificial, productos digitales técnicos sin suscripciones y dirección audiovisual orientada a retención.
+
+## Servicios
+- [Ciberseguridad & OSINT (NDA)](https://andrishexperience.com/#proyectos): Auditorías de superficie de ataque externa, correlación de fuentes abiertas (SOCMINT/OSINT), análisis de tráfico y planes de mitigación accionables bajo confidencialidad.
+- [Automatización y Agentes IA](https://andrishexperience.com/#herramientas-ia): Pipelines orientados a código, orquestación de modelos LLM y sistemas autónomos de generación de contenido.
+- [Desarrollo Web](https://andrishexperience.com/#proyectos): Arquitecturas web rápidas, accesibles y optimizadas para SEO técnico con Next.js y tecnologías modernas.
+- [Postproducción & VSL](https://andrishexperience.com/#proyectos): Edición de Reels de alta retención, motion graphics y Video Sales Letters (VSL) enfocados en conversión; ecosistema en [Setup & Herramientas](https://andrishexperience.com/setup).
+
+## Proyectos Destacados
+- [Agente IA de Video para Instagram (v2.0)](https://andrishexperience.com/#proyectos): Pipeline code-driven (Guion -> Assets -> Render automático) para producción vertical escalable.
+- [Operaciones OSINT (Clientes NDA)](https://andrishexperience.com/#proyectos): Evaluación de exposición digital y trazabilidad técnica bajo TLP:AMBER.
+- [VSL — Delita Wellness](https://andrishexperience.com/#proyectos): Dirección, diseño sonoro y edición por beats de retención para pauta de conversión.
+- [Psikomover](https://andrishexperience.com/#proyectos): Plataforma web clínica diseñada para accesibilidad, velocidad y confianza.
+- [Sarah's Place](https://andrishexperience.com/#proyectos): Sitio web interactivo y catálogo de identidad editorial para negocio gastronómico.
+
+## Tienda Digital (/store)
+Todos los productos digitales en [Store](https://andrishexperience.com/store) son de pago único sin suscripciones. Los pagos se procesan de forma externa y segura a través de Cuanto.app (Visa, Mastercard, Yappy, ACH y Clave).
+- [Manual de Campo de Ciberseguridad y Pentesting [v1.0] ($23.99 USD)](https://andrishexperience.com/store/manual-ciberseguridad): PDF Editorial + Bóveda Markdown (Obsidian / Notion) con Nmap, TCPDump, Wireshark, Linux/Windows/Active Directory, directorio Red Team/OSINT y plantilla operativa para laboratorios HTB/THM.
+- [Zero-Subscription Creator & AI Stack [v1.0] ($12.99 USD)](https://andrishexperience.com/store/zero-subscription-stack): Webapp HTML offline + base de datos CSV para Notion con +50 recursos gratuitos verificados de edición de video (After Effects, DaVinci Resolve), audio/SFX, diseño web y APIs LLM gratuitas.
+- [Nmap Field Cheat Sheet (Gratis)](https://andrishexperience.com/store/nmap-field-cheat-sheet): Referencia técnica compacta en PDF de 2 páginas con escaneos TCP/UDP, tiempos T0-T5, formatos de salida y comando combinado.
+
+## Guías Técnicas (/guias)
+- [Índice de Guías Técnicas](https://andrishexperience.com/guias): Tutoriales prácticos paso a paso sobre ciberseguridad, análisis de red y flujos gratuitos de creación/IA.
+- [Guía práctica de Nmap para TryHackMe y Hack The Box](https://andrishexperience.com/guias/comandos-nmap-tryhackme-htb): Comandos esenciales de enumeración de puertos, servicios y scripts NSE para laboratorios autorizados.
+- [Cómo analizar archivos .pcap con TCPDump y Wireshark sin perderte](https://andrishexperience.com/guias/analizar-pcap-tcpdump-wireshark): Flujo rápido de captura, filtros de visualización y detección de tráfico clave.
+- [Cómo reemplazar suscripciones de edición de video, audio e IA con herramientas gratuitas](https://andrishexperience.com/guias/stack-gratuito-creadores-ia): Alternativas verificadas para producción audiovisual y uso de LLMs sin rentas mensuales.
+
+## Contacto y Legal
+- Correo oficial: contacto@andrishexperience.com
+- Agenda de reuniones 1:1: https://calendar.app.google/c7S6HyPr1TqjiX3w9
+- [Política de Privacidad](https://andrishexperience.com/privacidad)
+- [Términos y Condiciones](https://andrishexperience.com/terminos)
+- [Política de Reembolsos y Entregas](https://andrishexperience.com/reembolsos)

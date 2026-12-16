@@ -1,11 +1,19 @@
 import StoreClient from "@/components/store/StoreClient";
 
 export const metadata = {
-  title: "Store",
+  title: "Tienda Digital: Manuales de Ciberseguridad y Stacks IA",
   description:
-    "Herramientas de campo, manuales de ciberseguridad, bóvedas Markdown y stacks sin suscripciones de @AndrishExperience. Pago externo seguro vía Cuanto.app.",
+    "Manuales técnicos de ciberseguridad y pentesting, bóvedas Markdown para Obsidian/Notion y stacks gratuitos de creación e IA sin suscripciones.",
   alternates: {
     canonical: "/store",
+  },
+  openGraph: {
+    type: "website",
+    locale: "es_PA",
+    url: "https://andrishexperience.com/store",
+    title: "Tienda Digital: Manuales de Ciberseguridad y Stacks IA | AndrishExperience",
+    description:
+      "Playbooks de pentesting, bóvedas Markdown y directorios de herramientas gratuitas sin rentas mensuales.",
   },
 };
 

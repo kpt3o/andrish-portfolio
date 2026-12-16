@@ -4,11 +4,19 @@ import BrandLogo from "@/components/ui/BrandLogo";
 import PageShell from "@/components/layout/PageShell";
 
 export const metadata = {
-  title: "Setup & Herramientas",
+  title: "Setup Audiovisual y Ecosistema Técnico",
   description:
-    "El hardware, software y ecosistema audiovisual de trabajo detrás de los proyectos de @AndrishExperience.",
+    "Herramientas de postproducción (Premiere Pro, After Effects, DaVinci Resolve), hardware y bóveda audiovisual de @AndrishExperience.",
   alternates: {
     canonical: "/setup",
+  },
+  openGraph: {
+    type: "website",
+    locale: "es_PA",
+    url: "https://andrishexperience.com/setup",
+    title: "Setup Audiovisual y Ecosistema Técnico | AndrishExperience",
+    description:
+      "Software, hardware y archivo audiovisual de edición short-form, podcasts, VSLs y VFX.",
   },
 };
 

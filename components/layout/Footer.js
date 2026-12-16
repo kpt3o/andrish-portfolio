@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { Mail, MapPin, ShieldCheck } from "lucide-react";
 
+const SITE_LINKS = [
+  { href: "/store", label: "Store" },
+  { href: "/guias", label: "Guías" },
+  { href: "/setup", label: "Setup" },
+];
+
 const LEGAL_LINKS = [
   { href: "/privacidad", label: "Política de Privacidad" },
   { href: "/terminos", label: "Términos y Condiciones" },
@@ -16,12 +22,12 @@ export default function Footer() {
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#E8AD15]">
               ANDRISHEXPERIENCE [A_] // @AndrishExperience
             </p>
-            <p className="text-sm text-[#C7C2B8]">
+            <p className="text-sm text-[#D6D2C9]">
               Operado por <strong className="font-semibold text-[#F2EFE9]">Andrish Landau</strong> — Ciberseguridad, sistemas de IA y postproducción audiovisual.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 font-mono text-xs text-[#C7C2B8]">
+          <div className="flex flex-wrap items-center gap-6 font-mono text-xs text-[#D6D2C9]">
             <a
               href="mailto:contacto@andrishexperience.com"
               className="inline-flex items-center gap-2 rounded-none text-[#F2EFE9] underline decoration-[#262626] underline-offset-4 transition-colors hover:text-[#E8AD15] hover:decoration-[#E8AD15]"
@@ -37,18 +43,35 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
           <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#A39F98]">
             <ShieldCheck size={14} className="text-[#E8AD15]" aria-hidden="true" />
             <span>© 2026 AndrishExperience · Ley 81 de Panamá</span>
           </div>
 
-          <nav aria-label="Enlaces legales y navegación secundaria" className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <nav
+            aria-label="Navegación de recursos y enlaces legales"
+            className="flex flex-wrap items-center gap-x-6 gap-y-2"
+          >
+            {SITE_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="rounded-none font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#E8AD15] underline decoration-[#262626] underline-offset-4 transition-colors hover:text-[#F04A1A] hover:decoration-[#F04A1A]"
+              >
+                {item.label}
+              </Link>
+            ))}
+
+            <span aria-hidden="true" className="hidden text-[#262626] sm:inline">
+              |
+            </span>
+
             {LEGAL_LINKS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-none font-mono text-xs uppercase tracking-[0.14em] text-[#C7C2B8] underline decoration-[#262626] underline-offset-4 transition-colors hover:text-[#E8AD15] hover:decoration-[#E8AD15]"
+                className="rounded-none font-mono text-xs uppercase tracking-[0.14em] text-[#D6D2C9] underline decoration-[#262626] underline-offset-4 transition-colors hover:text-[#E8AD15] hover:decoration-[#E8AD15]"
               >
                 {item.label}
               </Link>

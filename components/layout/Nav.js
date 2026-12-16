@@ -15,6 +15,7 @@ export default function Nav() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const isStore = pathname?.startsWith("/store");
+  const isGuides = pathname?.startsWith("/guias");
 
   const [active, setActive] = useState(SECTIONS[0].id);
   const [open, setOpen] = useState(false);
@@ -77,7 +78,9 @@ export default function Nav() {
   }
 
   const tone = toneOf(
-    isStore ? "vermilion" : (SECTIONS.find((s) => s.id === active)?.accent ?? "mustard")
+    isStore || isGuides
+      ? "vermilion"
+      : (SECTIONS.find((s) => s.id === active)?.accent ?? "mustard")
   );
 
   return (
@@ -208,6 +211,30 @@ export default function Nav() {
                 />
               ) : null}
             </Link>
+
+            <Link
+              href="/guias"
+              onClick={() => {
+                playClick();
+                setOpen(false);
+              }}
+              onMouseEnter={() => playTick()}
+              className={`relative hidden border-l border-hairline px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors lg:inline-flex ${
+                isGuides ? "text-editorial" : "text-[#D6D2C9] hover:text-editorial"
+              }`}
+            >
+              <span className="relative z-10 flex items-center gap-1.5">
+                <span className="text-[10px] text-[#A39F98]">06</span>
+                GUÍAS
+              </span>
+              {isGuides ? (
+                <motion.span
+                  layoutId="nav-active-indicator"
+                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                  className="absolute inset-x-0 bottom-0 h-[2px] bg-vermilion"
+                />
+              ) : null}
+            </Link>
           </nav>
 
           {/* Derecha: Toggle SFX + Menú móvil */}
@@ -311,6 +338,22 @@ export default function Nav() {
               </span>
               <span className="font-mono text-xs tracking-widest text-vermilion">
                 /05
+              </span>
+            </Link>
+
+            <Link
+              href="/guias"
+              onClick={() => {
+                playClick();
+                setOpen(false);
+              }}
+              className="flex items-baseline justify-between border-b border-hairline py-5 text-left"
+            >
+              <span className="font-display text-2xl font-bold uppercase tracking-tight text-editorial">
+                GUÍAS
+              </span>
+              <span className="font-mono text-xs tracking-widest text-vermilion">
+                /06
               </span>
             </Link>
           </div>

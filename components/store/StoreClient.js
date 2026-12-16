@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft,
@@ -47,11 +48,18 @@ function ProductCover({ product }) {
       }`}
     >
       {!imgFailed ? (
-        <img
+        <Image
           src={product.image}
           alt={product.imageAlt || product.title}
+          fill
+          priority={isFlagship}
+          sizes={
+            isFlagship
+              ? "(max-width: 1024px) 100vw, 66vw"
+              : "(max-width: 1024px) 100vw, 33vw"
+          }
           onError={() => setImgFailed(true)}
-          className="h-full w-full rounded-none object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+          className="rounded-none object-cover transition-transform duration-500 group-hover:scale-[1.02]"
         />
       ) : (
         <div
@@ -650,6 +658,21 @@ function StoreContent() {
                           Ver qué incluye
                           <ArrowUpRight size={14} aria-hidden="true" />
                         </button>
+
+                        {!isRoadmap ? (
+                          <Link
+                            href={`/store/${product.slug}`}
+                            onClick={() => playClick()}
+                            aria-label={`Ver ficha completa de ${product.title}`}
+                            className={`inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] underline underline-offset-4 transition-colors ${
+                              isPaper
+                                ? "font-semibold text-[#9E1C1C] hover:text-[#0A0A0A]"
+                                : "text-[#E8AD15] hover:text-[#F04A1A]"
+                            }`}
+                          >
+                            Ver ficha completa →
+                          </Link>
+                        ) : null}
                       </div>
 
                       {product.checkoutUrl ? (
